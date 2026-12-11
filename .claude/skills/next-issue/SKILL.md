@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Next issue
 
-Work one milestone issue from pick to open pull request, then stop so Scott can verify it. Never merge.
+Work one milestone issue from pick to a reviewed, green pull request, open it in Safari, then stop so Scott can verify it. Never merge.
 
 ## 1. Find the milestone and release branch
 
@@ -49,7 +49,11 @@ If the fix needs a decision the issue doesn't settle (a new flag, a default, a c
 4. Update or drop any "(parity)" test this issue deliberately changes, and update README.md if user-facing behavior or the Known issues list changed.
 5. `composer test` must pass. Run `composer test:coverage` if pcov or Xdebug is installed. Otherwise CI checks coverage.
 
-## 7. Commit, push, open the PR
+## 7. Review before pushing
+
+Run the `code-review` skill (Skill tool) on the uncommitted change before committing. Fix every finding that holds up, rerun the tests, and review again until it comes back clean. If you decide a finding isn't worth fixing, say why in the PR's **Review notes** section.
+
+## 8. Commit, push, open the PR
 
 - Commit with a normal descriptive message. End the body with `Fixes #<n>` so the issue closes when the release branch merges into `main`. Add the attribution lines the session asks for.
 - `git push -u origin <branch>`
@@ -60,13 +64,23 @@ gh pr create --base <release branch> --milestone <milestone title> \
   --title "<what changed, in plain words>" --body "<body>"
 ```
 
-Body sections: **Problem** (one or two sentences, link the issue), **Fix**, **Behavior changes** (before/after examples, mention golden files changed), **How to verify** (exact commands or a sample `keywords.txt` plus markdown to run `bin/leash --dry-run` on), **Not in this PR** (related issues left alone). End with `Fixes #<n>` and the session's PR attribution line.
+Body sections: **Problem** (one or two sentences, link the issue), **Fix**, **Behavior changes** (before/after examples, mention golden files changed), **How to verify** (exact commands or a sample `keywords.txt` plus markdown to run `bin/leash --dry-run` on), **Not in this PR** (related issues left alone), and **Review notes** only when a code-review finding was left unfixed. End with `Fixes #<n>` and the session's PR attribution line.
 
-## 8. Wait for CI
+## 9. Wait for CI
 
 ```bash
 gh run list --branch <branch> --limit 1
 gh run watch <id> --exit-status
 ```
 
-If CI fails, fix it and push again. Then stop and report: the PR link, the issue, a short summary of the behavior change, and what to look at when verifying. Don't merge, and don't start the next issue.
+If CI fails, fix it, run the code review on the fix, and push again.
+
+## 10. Hand it over
+
+The PR is ready for Scott's review only when all three hold: tests pass locally, the code review is clean (or each open finding is explained in the PR), and CI is green on every PHP version. Then open it in Safari:
+
+```bash
+open -a Safari "<PR url>"
+```
+
+Report the PR link, the issue, a short summary of the behavior change, and what to look at when verifying. Then stop. Don't merge, and don't start the next issue.
