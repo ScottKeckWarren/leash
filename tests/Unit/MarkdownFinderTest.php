@@ -68,3 +68,20 @@ it('processes paths in the order given, warning as it goes', function () {
         [$first, "Warning: Path not found: missing\n"],
     ]);
 });
+
+it('yields the files in a directory sorted by path, whatever the filesystem order', function () {
+    $names = ['zeta.md', 'b/post.md', 'alpha.md', 'b.md', 'a/z/deep.md', 'a/one.md', 'M.md', '10.md', '9.md'];
+
+    foreach ($names as $name) {
+        if (!is_dir(dirname($this->dir . '/' . $name))) {
+            mkdir(dirname($this->dir . '/' . $name), 0777, true);
+        }
+
+        touch($this->dir . '/' . $name);
+    }
+
+    $expected = array_map(fn (string $name) => $this->dir . '/' . $name, $names);
+    sort($expected, SORT_STRING);
+
+    expect(findAll($this, [$this->dir]))->toBe($expected);
+});
