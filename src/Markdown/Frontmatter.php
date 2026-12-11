@@ -7,12 +7,14 @@ namespace Leash\Markdown;
 /**
  * A markdown document split into its YAML frontmatter and body.
  *
- * Only the body is ever searched for keywords; the frontmatter is
- * re-attached untouched (apart from delimiter normalization) on write.
+ * Only the body is ever searched for keywords; the frontmatter, delimiter
+ * lines included, is re-attached byte for byte on write. Delimiter lines may
+ * carry trailing spaces or tabs and a CRLF ending, but never swallow the
+ * blank lines around them.
  */
 final class Frontmatter
 {
-    private const PATTERN = '/^---\s*\n(.*?\n)---\s*\n(.*)/s';
+    private const PATTERN = '/^(---[ \t]*\r?\n.*?\n---[ \t]*\r?\n)(.*)/s';
 
     private function __construct(
         public readonly string $frontmatter,
@@ -23,7 +25,7 @@ final class Frontmatter
     public static function split(string $content): self
     {
         if (preg_match(self::PATTERN, $content, $matches)) {
-            return new self("---\n{$matches[1]}---\n", $matches[2]);
+            return new self($matches[1], $matches[2]);
         }
 
         return new self('', $content);
