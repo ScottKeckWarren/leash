@@ -11,8 +11,8 @@
         <testsuite name="Feature">
             <directory suffix="Test.php">./tests/Feature</directory>
         </testsuite>
-        <testsuite name="Parity">
-            <directory suffix="Test.php">./tests/Parity</directory>
+        <testsuite name="Golden">
+            <directory suffix="Test.php">./tests/Golden</directory>
         </testsuite>
     </testsuites>
     <source>

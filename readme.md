@@ -8,7 +8,7 @@ Leash scans markdown files and turns the first mention of each keyword into a li
 
 Early extraction. Leash started as `scripts/create-links.php` in [scott.keck-warren.com](https://scott.keck-warren.com/), a Jigsaw blog. Scott is pulling it into its own project so he can share it across his sites.
 
-The script has been rebuilt as namespaced classes under `src/` with a `bin/leash` entry point. Its behavior matches the original exactly, quirks and blog-specific defaults included. The original script lives unchanged at `tests/Parity/create-links.php`, and the parity test suite runs both versions on the same fixtures and checks that they produce identical output and files.
+The script has been rebuilt as namespaced classes under `src/` with a `bin/leash` entry point. Version 0.1 matches the original script exactly, quirks and blog-specific defaults included. Version 0.2 (in progress on the `release/0.2` branch) drops that requirement and fixes the bugs tracked in the [v0.2 milestone](https://github.com/ScottKeckWarren/leash/milestone/1).
 
 ## What It Does
 
@@ -52,7 +52,8 @@ See [`examples/`](examples/) for a ready-made `keywords.txt` and sample posts to
 
 ```bash
 composer install
-composer test             # Pest: unit, feature and parity suites
+composer test             # Pest: unit, feature and golden-file suites
+composer test:update-golden  # rewrite the golden files after an intended output change
 composer test:coverage    # fails under 90% line coverage (needs pcov or Xdebug)
 ```
 

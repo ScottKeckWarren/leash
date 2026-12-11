@@ -1,0 +1,41 @@
+Link Creator Script
+================================================================================
+** DRY RUN MODE ** - No files will be modified
+
+Warning: Invalid format on line 13: this line has no colon
+Warning: Empty keyword or URL on line 14
+Warning: Empty keyword or URL on line 15
+Warning: Empty keyword or URL on line 16
+Loaded 13 keywords from keywords.txt
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2024/heuristics.md
+--------------------------------------------------------------------------------
+  [CI/CD] -> [https://example.com/ci-cd/?ref=a:b]
+    Before: In 2024 we moved to CI/CD and node.js. nodexj
+    After:  In 2024 we moved to [CI/CD](https://example.com/ci-cd/?ref=a:b) and node.js. nodexj
+
+  [node.js] -> [https://example.com/node/]
+    Before: ci-cd/?ref=a:b) and node.js. nodexjs is not nod
+    After:  ci-cd/?ref=a:b) and [node.js](https://example.com/node/). nodexjs is not nod
+
+  [2024] -> [https://example.com/archive/2024/]
+    Before: In 2024 we moved to [CI/CD]
+    After:  In [2024](https://example.com/archive/2024/) we moved to [CI/CD]
+
+  [Pest] -> [https://example.com/pest/]
+    Before: can C++.
+
+Double ``Pest`` backticks fool th
+    After:  can C++.
+
+Double ``[Pest](https://example.com/pest/)`` backticks fool th
+
+
+================================================================================
+Summary:
+  Total replacements: 4
+  Files modified: 1
+
+** DRY RUN MODE ** No files were actually modified.
+Run without --dry-run to apply changes.
