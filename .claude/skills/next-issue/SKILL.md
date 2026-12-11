@@ -22,18 +22,25 @@ Issues are done one at a time, each building on the last. Run `gh pr list --base
 - If an issue number was passed as an argument, use it (it must be open and in the milestone).
 - Otherwise read the milestone description. A line `Order: #7, #8, ...` gives the order. Issues in the milestone that aren't listed come after, lowest number first. With no `Order:` line, go lowest number first.
 - Skip issues that are done: closed, or with a **merged** PR into the release branch from a branch named `issue-<n>-*` (`gh pr list --base <release branch> --state merged --json headRefName`). Issues stay open until the release branch merges into `main`, so the merged-PR check is the one that matters.
-- If nothing is left, say the milestone is ready to release and stop.
+- If nothing is left, the milestone is ready to release. Offer to open the `<release branch>` → `main` PR, with one `Fixes #<n>` line per milestone issue in its body, because issues only close when their fix reaches `main`. Tell Scott to merge it with a rebase or a merge commit, not a squash, so each fix keeps its own commit. Then stop.
 
 Say which issue you picked and why, in one line.
 
 ## 4. Branch
 
+If the working tree isn't clean, stop and ask first. Otherwise sync the release branch, since the previous PR was probably just merged:
+
 ```bash
-git fetch origin
-git switch -c issue-<n>-<short-kebab-slug> origin/<release branch>
+git fetch --prune origin
+git switch <release branch>
+git pull --ff-only
 ```
 
-If the working tree isn't clean, stop and ask first.
+Then delete local `issue-*` branches whose PR is merged. PRs may be rebase-merged, which gives the commits new IDs, so `git branch -d` refuses or warns even when the work landed. Check each one instead: `gh pr view <branch> --json state,headRefOid`. If `state` is `MERGED` and `headRefOid` equals `git rev-parse <branch>`, delete it with `git branch -D <branch>`. Otherwise leave it and mention it.
+
+```bash
+git switch -c issue-<n>-<short-kebab-slug> origin/<release branch>
+```
 
 ## 5. Understand it
 
