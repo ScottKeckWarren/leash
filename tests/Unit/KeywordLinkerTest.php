@@ -24,6 +24,54 @@ it('matches whole words only', function () {
     expect(linker()->linkFirst('phpunits and xphpunit', 'phpunit', 'u'))->toBeNull();
 });
 
+it('does not match inside a hyphenated compound', function () {
+    expect(linker()->linkFirst('A one-episode buffer helps', 'episode buffer', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('Grow the guest-pipeline', 'pipeline', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('A pipeline-driven show', 'pipeline', 'u'))->toBeNull();
+});
+
+it('skips a hyphenated occurrence and links the next standalone one', function () {
+    $result = linker()->linkFirst('A one-episode buffer, then an episode buffer', 'episode buffer', 'u');
+
+    expect($result->content)->toBe('A one-episode buffer, then an [episode buffer](u)');
+});
+
+it('does not match inside a compound joined to a non-ASCII word', function () {
+    expect(linker()->linkFirst('a café-episode buffer', 'episode buffer', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('pipeline-élan', 'pipeline', 'u'))->toBeNull();
+});
+
+it('still matches next to a hyphen that does not join two words', function () {
+    expect(linker()->linkFirst('the buffer--Docker--is great', 'docker', 'u')->content)
+        ->toBe('the buffer--[Docker](u)--is great')
+        ->and(linker()->linkFirst('Docker- and Kubernetes-based builds', 'docker', 'u')->content)
+        ->toBe('[Docker](u)- and Kubernetes-based builds')
+        ->and(linker()->linkFirst('pre- and -Docker', 'docker', 'u')->content)
+        ->toBe('pre- and -[Docker](u)');
+});
+
+it('still matches next to a hyphen followed by non-ASCII punctuation or space', function () {
+    expect(linker()->linkFirst("Docker-\u{00A0}and Kubernetes", 'docker', 'u')->content)
+        ->toBe("[Docker](u)-\u{00A0}and Kubernetes")
+        ->and(linker()->linkFirst('Docker-“based”', 'docker', 'u')->content)->toBe('[Docker](u)-“based”')
+        ->and(linker()->linkFirst('wait…-Docker', 'docker', 'u')->content)->toBe('wait…-[Docker](u)');
+});
+
+it('treats non-ASCII letters, digits and combining marks as joining a compound', function () {
+    expect(linker()->linkFirst("cafe\u{0301}-Docker", 'docker', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('Docker-日本', 'docker', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('Docker-𝟙', 'docker', 'u'))->toBeNull();
+});
+
+it('treats a hyphen at the very start or end of the text as not joining', function () {
+    expect(linker()->linkFirst('-Docker-', 'docker', 'u')->content)->toBe('-[Docker](u)-');
+});
+
+it('matches keywords that contain a hyphen', function () {
+    expect(linker()->linkFirst('Use test-driven design', 'test-driven', 'u')->content)
+        ->toBe('Use [test-driven](u) design');
+});
+
 it('matches multi-word keywords', function () {
     $result = linker()->linkFirst('We use Code Review daily', 'code review', 'u');
 
