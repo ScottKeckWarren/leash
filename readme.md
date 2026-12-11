@@ -15,7 +15,7 @@ The script has been rebuilt as namespaced classes under `src/` with a `bin/leash
 - Reads a `keywords.txt` file of `keyword: url` pairs
 - Walks markdown files in the directories you choose, or processes the single files you pass in
 - Replaces the **first** occurrence of each keyword per file with `[keyword](url)`, keeping the original casing
-- Matches whole words only, ignoring case
+- Matches whole words only, ignoring case, and never part of a hyphenated compound: `episode buffer` doesn't match inside `one-episode buffer`
 - Leaves YAML frontmatter alone
 - Skips inline code, fenced code blocks, `<code>` tags and existing markdown links
 - Shows a before/after preview of every change, with a `--dry-run` mode that writes nothing
