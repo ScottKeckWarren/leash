@@ -1,0 +1,34 @@
+Link Creator Script
+================================================================================
+Warning: Invalid format on line 13: this line has no colon
+Warning: Empty keyword or URL on line 14
+Warning: Empty keyword or URL on line 15
+Warning: Empty keyword or URL on line 16
+Loaded 13 keywords from keywords.txt
+
+Warning: Skipping non-markdown file: source/_scripts/notes.txt
+Warning: Path not found: missing
+--------------------------------------------------------------------------------
+File: source/_scripts/links.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: s [not a link] then PHPUnit again, and Pest lat
+    After:  s [not a link] then [PHPUnit](https://example.com/tdd-with-phpunit/) again, and Pest lat
+
+  [Pest] -> [https://example.com/pest/]
+    Before: hpunit/) again, and Pest later.
+
+Spaced link
+    After:  hpunit/) again, and [Pest](https://example.com/pest/) later.
+
+Spaced link
+
+  [Docker] -> [https://example.com/docker/]
+    Before: k [Docker] (https://docker.com) and Docker aga
+    After:  k [Docker] (https://[docker](https://example.com/docker/).com) and Docker aga
+
+
+================================================================================
+Summary:
+  Total replacements: 3
+  Files modified: 1

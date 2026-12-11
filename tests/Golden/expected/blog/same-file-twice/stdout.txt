@@ -1,0 +1,63 @@
+Link Creator Script
+================================================================================
+Warning: Invalid format on line 13: this line has no colon
+Warning: Empty keyword or URL on line 14
+Warning: Empty keyword or URL on line 15
+Warning: Empty keyword or URL on line 16
+Loaded 13 keywords from keywords.txt
+
+--------------------------------------------------------------------------------
+File: source/_scripts/intro.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: about testing with PHPUnit and Pest.
+
+PHPUnit
+    After:  about testing with [PHPUnit](https://example.com/tdd-with-phpunit/) and Pest.
+
+PHPUnit
+
+  [phpunit] -> [https://example.com/lowercase-duplicate/]
+    Before: hpunit/) and Pest.
+
+PHPUnit is great. Pest buil
+    After:  hpunit/) and Pest.
+
+[PHPUnit](https://example.com/lowercase-duplicate/) is great. Pest buil
+
+  [Code Review] -> [https://example.com/blog/code-review-habits/]
+    Before: on PHPUnit. We love Code Review too.
+    After:  on PHPUnit. We love [Code Review](https://example.com/blog/code-review-habits/) too.
+
+  [testing] -> [https://example.com/blog/testing/]
+    Before: Today we talk about testing with [PHPUnit](http
+    After:  Today we talk about [testing](https://example.com/blog/testing/) with [PHPUnit](http
+
+  [blog] -> [https://example.com/]
+    Before: Welcome to the blog! Today we talk abou
+    After:  Welcome to the [blog](https://example.com/)! Today we talk abou
+
+  [Pest] -> [https://example.com/pest/]
+    Before: -with-phpunit/) and Pest.
+
+[PHPUnit](https:/
+    After:  -with-phpunit/) and [Pest](https://example.com/pest/).
+
+[PHPUnit](https:/
+
+--------------------------------------------------------------------------------
+File: source/_scripts/intro.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: eat. Pest builds on PHPUnit. We love [Code Revi
+    After:  eat. Pest builds on [PHPUnit](https://example.com/tdd-with-phpunit/). We love [Code Revi
+
+  [Pest] -> [https://example.com/pest/]
+    Before: plicate/) is great. Pest builds on [PHPUnit]
+    After:  plicate/) is great. [Pest](https://example.com/pest/) builds on [PHPUnit]
+
+
+================================================================================
+Summary:
+  Total replacements: 8
+  Files modified: 2

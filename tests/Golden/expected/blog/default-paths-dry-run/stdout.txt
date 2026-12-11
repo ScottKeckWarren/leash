@@ -1,0 +1,162 @@
+Link Creator Script
+================================================================================
+** DRY RUN MODE ** - No files will be modified
+
+Warning: Invalid format on line 13: this line has no colon
+Warning: Empty keyword or URL on line 14
+Warning: Empty keyword or URL on line 15
+Warning: Empty keyword or URL on line 16
+Loaded 13 keywords from keywords.txt
+
+--------------------------------------------------------------------------------
+File: source/_scripts/intro.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: about testing with PHPUnit and Pest.
+
+PHPUnit
+    After:  about testing with [PHPUnit](https://example.com/tdd-with-phpunit/) and Pest.
+
+PHPUnit
+
+  [phpunit] -> [https://example.com/lowercase-duplicate/]
+    Before: hpunit/) and Pest.
+
+PHPUnit is great. Pest buil
+    After:  hpunit/) and Pest.
+
+[PHPUnit](https://example.com/lowercase-duplicate/) is great. Pest buil
+
+  [Code Review] -> [https://example.com/blog/code-review-habits/]
+    Before: on PHPUnit. We love Code Review too.
+    After:  on PHPUnit. We love [Code Review](https://example.com/blog/code-review-habits/) too.
+
+  [testing] -> [https://example.com/blog/testing/]
+    Before: Today we talk about testing with [PHPUnit](http
+    After:  Today we talk about [testing](https://example.com/blog/testing/) with [PHPUnit](http
+
+  [blog] -> [https://example.com/]
+    Before: Welcome to the blog! Today we talk abou
+    After:  Welcome to the [blog](https://example.com/)! Today we talk abou
+
+  [Pest] -> [https://example.com/pest/]
+    Before: -with-phpunit/) and Pest.
+
+[PHPUnit](https:/
+    After:  -with-phpunit/) and [Pest](https://example.com/pest/).
+
+[PHPUnit](https:/
+
+--------------------------------------------------------------------------------
+File: source/_scripts/links.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: s [not a link] then PHPUnit again, and Pest lat
+    After:  s [not a link] then [PHPUnit](https://example.com/tdd-with-phpunit/) again, and Pest lat
+
+  [Pest] -> [https://example.com/pest/]
+    Before: hpunit/) again, and Pest later.
+
+Spaced link
+    After:  hpunit/) again, and [Pest](https://example.com/pest/) later.
+
+Spaced link
+
+  [Docker] -> [https://example.com/docker/]
+    Before: k [Docker] (https://docker.com) and Docker aga
+    After:  k [Docker] (https://[docker](https://example.com/docker/).com) and Docker aga
+
+--------------------------------------------------------------------------------
+File: source/_scripts/code.md
+--------------------------------------------------------------------------------
+  [Code Review] -> [https://example.com/blog/code-review-habits/]
+    Before: > is protected, but Code Review out here is not.
+    After:  > is protected, but [Code Review](https://example.com/blog/code-review-habits/) out here is not.
+
+  [continuous integration] -> [https://example.com/ci-cd/]
+    Before: After the fences, continuous integration finally gets linked
+    After:  After the fences, [continuous integration](https://example.com/ci-cd/) finally gets linked
+
+  [Docker] -> [https://example.com/docker/]
+    Before: ore you start, then Docker does the rest.
+
+~~~
+    After:  ore you start, then [Docker](https://example.com/docker/) does the rest.
+
+~~~
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/unterminated.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: ---
+title: x
+--- PHPUnit
+    After:  ---
+title: x
+--- [PHPUnit](https://example.com/tdd-with-phpunit/)
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/empty-frontmatter.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: tter block mentions PHPUnit.
+    After:  tter block mentions [PHPUnit](https://example.com/tdd-with-phpunit/).
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/no-newline.md
+--------------------------------------------------------------------------------
+  [Pest] -> [https://example.com/pest/]
+    Before: newline mentioning Pest
+    After:  newline mentioning [Pest](https://example.com/pest/)
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2024/drafts/unicode.md
+--------------------------------------------------------------------------------
+  [continuous integration] -> [https://example.com/ci-cd/]
+    Before: sting the blog with continuous integration: 2024 was a big yea
+    After:  sting the blog with [continuous integration](https://example.com/ci-cd/): 2024 was a big yea
+
+  [testing] -> [https://example.com/blog/testing/]
+    Before: s'il vous plaît.
+
+Testing the blog with [cont
+    After:  s'il vous plaît.
+
+[Testing](https://example.com/blog/testing/) the blog with [cont
+
+  [2024] -> [https://example.com/archive/2024/]
+    Before: xample.com/ci-cd/): 2024 was a big year.
+    After:  xample.com/ci-cd/): [2024](https://example.com/archive/2024/) was a big year.
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2024/heuristics.md
+--------------------------------------------------------------------------------
+  [CI/CD] -> [https://example.com/ci-cd/?ref=a:b]
+    Before: In 2024 we moved to CI/CD and node.js. nodexj
+    After:  In 2024 we moved to [CI/CD](https://example.com/ci-cd/?ref=a:b) and node.js. nodexj
+
+  [node.js] -> [https://example.com/node/]
+    Before: ci-cd/?ref=a:b) and node.js. nodexjs is not nod
+    After:  ci-cd/?ref=a:b) and [node.js](https://example.com/node/). nodexjs is not nod
+
+  [2024] -> [https://example.com/archive/2024/]
+    Before: In 2024 we moved to [CI/CD]
+    After:  In [2024](https://example.com/archive/2024/) we moved to [CI/CD]
+
+  [Pest] -> [https://example.com/pest/]
+    Before: can C++.
+
+Double ``Pest`` backticks fool th
+    After:  can C++.
+
+Double ``[Pest](https://example.com/pest/)`` backticks fool th
+
+
+================================================================================
+Summary:
+  Total replacements: 22
+  Files modified: 8
+
+** DRY RUN MODE ** No files were actually modified.
+Run without --dry-run to apply changes.

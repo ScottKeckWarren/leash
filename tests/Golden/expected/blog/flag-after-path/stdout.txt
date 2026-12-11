@@ -1,0 +1,85 @@
+Link Creator Script
+================================================================================
+** DRY RUN MODE ** - No files will be modified
+
+Warning: Invalid format on line 13: this line has no colon
+Warning: Empty keyword or URL on line 14
+Warning: Empty keyword or URL on line 15
+Warning: Empty keyword or URL on line 16
+Loaded 13 keywords from keywords.txt
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/unterminated.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: ---
+title: x
+--- PHPUnit
+    After:  ---
+title: x
+--- [PHPUnit](https://example.com/tdd-with-phpunit/)
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/empty-frontmatter.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: tter block mentions PHPUnit.
+    After:  tter block mentions [PHPUnit](https://example.com/tdd-with-phpunit/).
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/no-newline.md
+--------------------------------------------------------------------------------
+  [Pest] -> [https://example.com/pest/]
+    Before: newline mentioning Pest
+    After:  newline mentioning [Pest](https://example.com/pest/)
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2024/drafts/unicode.md
+--------------------------------------------------------------------------------
+  [continuous integration] -> [https://example.com/ci-cd/]
+    Before: sting the blog with continuous integration: 2024 was a big yea
+    After:  sting the blog with [continuous integration](https://example.com/ci-cd/): 2024 was a big yea
+
+  [testing] -> [https://example.com/blog/testing/]
+    Before: s'il vous plaît.
+
+Testing the blog with [cont
+    After:  s'il vous plaît.
+
+[Testing](https://example.com/blog/testing/) the blog with [cont
+
+  [2024] -> [https://example.com/archive/2024/]
+    Before: xample.com/ci-cd/): 2024 was a big year.
+    After:  xample.com/ci-cd/): [2024](https://example.com/archive/2024/) was a big year.
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2024/heuristics.md
+--------------------------------------------------------------------------------
+  [CI/CD] -> [https://example.com/ci-cd/?ref=a:b]
+    Before: In 2024 we moved to CI/CD and node.js. nodexj
+    After:  In 2024 we moved to [CI/CD](https://example.com/ci-cd/?ref=a:b) and node.js. nodexj
+
+  [node.js] -> [https://example.com/node/]
+    Before: ci-cd/?ref=a:b) and node.js. nodexjs is not nod
+    After:  ci-cd/?ref=a:b) and [node.js](https://example.com/node/). nodexjs is not nod
+
+  [2024] -> [https://example.com/archive/2024/]
+    Before: In 2024 we moved to [CI/CD]
+    After:  In [2024](https://example.com/archive/2024/) we moved to [CI/CD]
+
+  [Pest] -> [https://example.com/pest/]
+    Before: can C++.
+
+Double ``Pest`` backticks fool th
+    After:  can C++.
+
+Double ``[Pest](https://example.com/pest/)`` backticks fool th
+
+
+================================================================================
+Summary:
+  Total replacements: 10
+  Files modified: 5
+
+** DRY RUN MODE ** No files were actually modified.
+Run without --dry-run to apply changes.

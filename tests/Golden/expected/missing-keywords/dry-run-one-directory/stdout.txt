@@ -1,0 +1,5 @@
+Link Creator Script
+================================================================================
+** DRY RUN MODE ** - No files will be modified
+
+Error: Keywords file not found: keywords.txt
