@@ -6,7 +6,7 @@ Warning: Invalid format on line 13: this line has no colon
 Warning: Empty keyword or URL on line 14
 Warning: Empty keyword or URL on line 15
 Warning: Empty keyword or URL on line 16
-Loaded 14 keywords from keywords.txt
+Loaded 16 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
 File: source/_postsbyyear/2024/heuristics.md
