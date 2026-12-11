@@ -67,6 +67,65 @@ it('treats a hyphen at the very start or end of the text as not joining', functi
     expect(linker()->linkFirst('-Docker-', 'docker', 'u')->content)->toBe('-[Docker](u)-');
 });
 
+it('does not match a keyword joined to another word by a dot, slash or @', function () {
+    expect(linker()->linkFirst('running it through app.grammarly.com now', 'grammarly', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('grammarly.com', 'grammarly', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('see src/docker/compose', 'docker', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('PHP/Laravel', 'laravel', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('PHP/Laravel', 'php', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('mail me@grammarly.com', 'grammarly', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('mail grammarly@example.com', 'grammarly', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('Use Node.js', 'node', 'u'))->toBeNull();
+});
+
+it('still matches next to a dot, slash or @ that does not join two words', function () {
+    expect(linker()->linkFirst('I use Docker.', 'docker', 'u')->content)->toBe('I use [Docker](u).')
+        ->and(linker()->linkFirst('Docker. Then more', 'docker', 'u')->content)->toBe('[Docker](u). Then more')
+        ->and(linker()->linkFirst('wait...Docker', 'docker', 'u')->content)->toBe('wait...[Docker](u)')
+        ->and(linker()->linkFirst('and/ Docker /or', 'docker', 'u')->content)->toBe('and/ [Docker](u) /or')
+        ->and(linker()->linkFirst('ping @Docker', 'docker', 'u')->content)->toBe('ping @[Docker](u)')
+        ->and(linker()->linkFirst('/Docker/', 'docker', 'u')->content)->toBe('/[Docker](u)/');
+});
+
+it('treats an underscore beyond a joiner as emphasis, not a word', function () {
+    expect(linker()->linkFirst('_I use Docker._', 'docker', 'u')->content)->toBe('_I use [Docker](u)._')
+        ->and(linker()->linkFirst('__I use Docker.__', 'docker', 'u')->content)->toBe('__I use [Docker](u).__');
+});
+
+it('treats underscores beyond a joiner as part of a word when a word follows them', function () {
+    expect(linker()->linkFirst('Files live in source/_posts here', 'source', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('Edit __init__.py now', 'py', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('see snake_case-Docker', 'docker', 'u'))->toBeNull()
+        ->and(linker()->linkFirst('_.Docker', 'docker', 'u')->content)->toBe('_.[Docker](u)')
+        ->and(linker()->linkFirst('_I use Docker.__ ok', 'docker', 'u')->content)->toBe('_I use [Docker](u).__ ok');
+});
+
+it('treats a superscript footnote marker beyond a joiner as not a word', function () {
+    expect(linker()->linkFirst('I use Docker.² Then', 'docker', 'u')->content)->toBe('I use [Docker](u).² Then');
+});
+
+it('matches a keyword that itself contains a dot or slash', function () {
+    expect(linker()->linkFirst('Visit UnleashedPodcasts.com today.', 'unleashedpodcasts.com', 'u')->content)
+        ->toBe('Visit [UnleashedPodcasts.com](u) today.')
+        ->and(linker()->linkFirst('Visit www.UnleashedPodcasts.com today.', 'unleashedpodcasts.com', 'u'))->toBeNull();
+});
+
+it('does not match inside autolinks, bare URLs or link URLs', function () {
+    $content = "Join at <https://unleashedpodcasts.com>.
+"
+        . "Use <https://app.grammarly.com/> or https://app.grammarly.com/x.
+"
+        . "[docs](https://example.com/grammarly/) ![logo](https://example.com/unleashedpodcasts.com.png)";
+
+    expect(linker()->linkFirst($content, 'unleashedpodcasts.com', 'u'))->toBeNull()
+        ->and(linker()->linkFirst($content, 'grammarly', 'u'))->toBeNull();
+});
+
+it('links a keyword after a URL on the same line', function () {
+    expect(linker()->linkFirst('<https://app.grammarly.com/> and grammarly', 'grammarly', 'u')->content)
+        ->toBe('<https://app.grammarly.com/> and [grammarly](u)');
+});
+
 it('matches keywords that contain a hyphen', function () {
     expect(linker()->linkFirst('Use test-driven design', 'test-driven', 'u')->content)
         ->toBe('Use [test-driven](u) design');

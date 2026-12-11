@@ -4,7 +4,7 @@ Warning: Invalid format on line 13: this line has no colon
 Warning: Empty keyword or URL on line 14
 Warning: Empty keyword or URL on line 15
 Warning: Empty keyword or URL on line 16
-Loaded 14 keywords from keywords.txt
+Loaded 16 keywords from keywords.txt
 
 Warning: Skipping non-markdown file: source/_scripts/notes.txt
 Warning: Path not found: missing
@@ -24,8 +24,8 @@ Spaced link
 Spaced link
 
   [Docker] -> [https://example.com/docker/]
-    Before: k [Docker] (https://docker.com) and Docker aga
-    After:  k [Docker] (https://[docker](https://example.com/docker/).com) and Docker aga
+    Before: s://docker.com) and Docker again.
+    After:  s://docker.com) and [Docker](https://example.com/docker/) again.
 
 
 ================================================================================
