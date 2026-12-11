@@ -6,7 +6,7 @@ Warning: Invalid format on line 13: this line has no colon
 Warning: Empty keyword or URL on line 14
 Warning: Empty keyword or URL on line 15
 Warning: Empty keyword or URL on line 16
-Loaded 14 keywords from keywords.txt
+Loaded 16 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
 File: source/_scripts/code.md
@@ -82,8 +82,8 @@ Spaced link
 Spaced link
 
   [Docker] -> [https://example.com/docker/]
-    Before: k [Docker] (https://docker.com) and Docker aga
-    After:  k [Docker] (https://[docker](https://example.com/docker/).com) and Docker aga
+    Before: s://docker.com) and Docker again.
+    After:  s://docker.com) and [Docker](https://example.com/docker/) again.
 
 --------------------------------------------------------------------------------
 File: source/_postsbyyear/2024/drafts/unicode.md
@@ -182,11 +182,32 @@ An episode buffer on its own gets the
     After:  ker-based build.
 An [episode buffer](https://example.com/blog/the-one-episode-buffer) on its own gets the
 
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/urls.md
+--------------------------------------------------------------------------------
+  [Docker] -> [https://example.com/docker/]
+    Before: sentence ends with Docker.
+    After:  sentence ends with [Docker](https://example.com/docker/).
+
+  [grammarly] -> [https://www.grammarly.com/]
+    Before: png) stay put.
+
+Now grammarly gets linked, and so
+    After:  png) stay put.
+
+Now [grammarly](https://www.grammarly.com/) gets linked, and so
+
+  [UnleashedPodcasts.com] -> [https://unleashedpodcasts.com]
+    Before: linked, and so does UnleashedPodcasts.com.
+This sentence ends
+    After:  linked, and so does [UnleashedPodcasts.com](https://unleashedpodcasts.com).
+This sentence ends
+
 
 ================================================================================
 Summary:
-  Total replacements: 26
-  Files modified: 10
+  Total replacements: 29
+  Files modified: 11
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.
