@@ -75,11 +75,18 @@ title: x
 title: x
 --- [PHPUnit](https://example.com/tdd-with-phpunit/)
 
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/blank-after-frontmatter.md
+--------------------------------------------------------------------------------
+  [Docker] -> [https://example.com/docker/]
+    Before: This post is about Docker, and the blank line
+    After:  This post is about [Docker](https://example.com/docker/), and the blank line
+
 
 ================================================================================
 Summary:
-  Total replacements: 10
-  Files modified: 5
+  Total replacements: 11
+  Files modified: 6
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.

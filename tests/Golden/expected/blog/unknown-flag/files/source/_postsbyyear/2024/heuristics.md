@@ -1,6 +1,6 @@
----
+---  
 date: 2024-01-01
----
+---	
 In [2024](https://example.com/archive/2024/) we moved to [CI/CD](https://example.com/ci-cd/?ref=a:b) and [node.js](https://example.com/node/). nodexjs is not node.js.
 
 C++ cannot be matched because of word boundaries, and neither can C++.

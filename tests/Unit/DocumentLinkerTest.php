@@ -64,3 +64,12 @@ it('links both case variants of a duplicated keyword (known issue parity)', func
 
     expect($result->content)->toBe('[phpunit](a) and [PHPUnit](b)');
 });
+
+it('changes nothing but the inserted link when the body starts with a blank line', function () {
+    $content = "---\ntitle: x\n---\n\nWe talk about podfade here.\n";
+
+    $result = documentLinker()->link($content, [new Keyword('podfade', 'https://x.test/podfade')]);
+
+    expect($result->content)->toBe("---\ntitle: x\n---\n\nWe talk about [podfade](https://x.test/podfade) here.\n")
+        ->and(str_replace(['[podfade](https://x.test/podfade)'], ['podfade'], $result->content))->toBe($content);
+});
