@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Leash is a PHP 8.2+ CLI (`bin/leash`) that turns the first mention of each keyword in markdown files into a link, using a `keywords.txt` list of `keyword: url` pairs. It was extracted from `scripts/create-links.php` in the scott.keck-warren.com Jigsaw blog.
 
-**Parity with the original script is a hard requirement.** The original lives unchanged at `tests/Parity/create-links.php`. Don't edit it: it's the reference implementation. Many odd behaviors are kept on purpose and marked "(parity)" in comments and test names, for example: warning line numbers ignore blank lines, a keyword or URL of `0` counts as empty, `C++` can never match, double-backtick spans aren't treated as code, and relative-path stripping doesn't check for a separator. Don't "fix" these unless the user asks for a behavior change. Fixing one means changing or dropping the parity test for it on purpose.
+**Parity with the original script ended at v0.1.0.** From v0.2 on, behavior changes on purpose, issue by issue (GitHub milestone `v0.2`, release branch `release/0.2`). The original script is still at the `v0.1.0` tag (`tests/Parity/create-links.php`) if you need to check what it did.
+
+Tests and comments marked "(parity)" pin quirks that v0.1 kept from the original script, for example: warning line numbers ignore blank lines, a keyword or URL of `0` counts as empty, `C++` can never match, double-backtick spans aren't treated as code, and relative-path stripping doesn't check for a separator. They're no longer sacred, but don't change one as a side effect: change it only when an issue asks for it, and update or drop its test on purpose.
 
 The README Roadmap lists what's next (`--keywords` option, `leash.json` config, Packagist).
 
@@ -15,7 +17,8 @@ The README Roadmap lists what's next (`--keywords` option, `leash.json` config, 
 ```bash
 composer test                                   # all suites
 composer test:coverage                          # enforces --min=90 (needs pcov or Xdebug)
-./vendor/bin/pest --testsuite=Parity            # Unit | Feature | Parity
+./vendor/bin/pest --testsuite=Golden            # Unit | Feature | Golden
+composer test:update-golden                     # rewrite tests/Golden/expected after an intended output change
 ./vendor/bin/pest tests/Unit/KeywordLinkerTest.php
 ./vendor/bin/pest --filter="splits on the first colon"
 ```
@@ -33,11 +36,11 @@ The flow is `bin/leash` → `Console\Application` → `LinkCreator`, which pulls
 - `DocumentLinker` splits off frontmatter (`Markdown\Frontmatter`) and applies keywords **one after another to the body**. Each keyword sees the links the earlier ones inserted, so the link rule is what stops a later keyword from matching inside an earlier link's URL.
 - `KeywordLinker::linkFirst` runs a `\b...\b` case-insensitive match, keeps the original casing, and links the first occurrence that no `Rules\SkipRule` rejects. It also builds the ±20-byte preview context (`Replacement`).
 - `Rules\*` are four heuristics computed over the whole body: inline code, fenced code, markdown links and `<code>` tags. To add a rule, implement `SkipRule` and register it in `KeywordLinker::withDefaultRules()`.
-- `MarkdownFinder` is a generator, so path warnings appear in the output at the point each path is reached. Changing this would break output ordering parity.
-- All output goes through `Output\Output`. Tests use `BufferedOutput`; the binary uses `StreamOutput(STDOUT)`. Output must stay byte-identical to the original script.
+- `MarkdownFinder` is a generator, so path warnings appear in the output at the point each path is reached. Changing this changes output ordering (and the golden files).
+- All output goes through `Output\Output`. Tests use `BufferedOutput`; the binary uses `StreamOutput(STDOUT)`. Output changes show up in the golden files (see Tests).
 
 ## Tests
 
 - `tests/Unit`, `tests/Feature`: in-process. `Feature/ApplicationTest` uses `chdir()` into a temp dir. Helpers `makeTempDir()` and `removeDir()` are in `tests/Pest.php`.
-- `tests/Parity`: runs the original script and `bin/leash` as subprocesses (`Tests\Support\Cli`) on copies of `tests/Parity/fixtures/*` and on a seeded random corpus. It asserts identical stdout, stderr, exit code and resulting files. Subprocess runs don't count toward coverage. For any behavior change, add a fixture or argument case here as well as a unit test.
+- `tests/Golden`: runs `bin/leash` as a subprocess (`Tests\Support\Cli`) on copies of `tests/Golden/fixtures/*` and compares exit code, stdout, stderr and resulting files with `tests/Golden/expected/<fixture>/<case>/` (only files that differ from the fixture are stored). The expected output started as v0.1 (identical to the original script). When a change is meant to alter output, run `composer test:update-golden` and commit the regenerated files, so the PR diff shows the behavior change. Never regenerate to make an unexpected failure go away. Subprocess runs don't count toward coverage. For any behavior change, add a fixture or argument case here as well as a unit test.
 - Avoid naming a global test constant `BINARY`: it's a reserved cast keyword in PHP.
