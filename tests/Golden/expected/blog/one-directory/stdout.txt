@@ -7,6 +7,25 @@ Warning: Empty keyword or URL on line 16
 Loaded 13 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
+File: source/_scripts/code.md
+--------------------------------------------------------------------------------
+  [Code Review] -> [https://example.com/blog/code-review-habits/]
+    Before: > is protected, but Code Review out here is not.
+    After:  > is protected, but [Code Review](https://example.com/blog/code-review-habits/) out here is not.
+
+  [continuous integration] -> [https://example.com/ci-cd/]
+    Before: After the fences, continuous integration finally gets linked
+    After:  After the fences, [continuous integration](https://example.com/ci-cd/) finally gets linked
+
+  [Docker] -> [https://example.com/docker/]
+    Before: ore you start, then Docker does the rest.
+
+~~~
+    After:  ore you start, then [Docker](https://example.com/docker/) does the rest.
+
+~~~
+
+--------------------------------------------------------------------------------
 File: source/_scripts/intro.md
 --------------------------------------------------------------------------------
   [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
@@ -63,25 +82,6 @@ Spaced link
   [Docker] -> [https://example.com/docker/]
     Before: k [Docker] (https://docker.com) and Docker aga
     After:  k [Docker] (https://[docker](https://example.com/docker/).com) and Docker aga
-
---------------------------------------------------------------------------------
-File: source/_scripts/code.md
---------------------------------------------------------------------------------
-  [Code Review] -> [https://example.com/blog/code-review-habits/]
-    Before: > is protected, but Code Review out here is not.
-    After:  > is protected, but [Code Review](https://example.com/blog/code-review-habits/) out here is not.
-
-  [continuous integration] -> [https://example.com/ci-cd/]
-    Before: After the fences, continuous integration finally gets linked
-    After:  After the fences, [continuous integration](https://example.com/ci-cd/) finally gets linked
-
-  [Docker] -> [https://example.com/docker/]
-    Before: ore you start, then Docker does the rest.
-
-~~~
-    After:  ore you start, then [Docker](https://example.com/docker/) does the rest.
-
-~~~
 
 
 ================================================================================
