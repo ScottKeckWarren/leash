@@ -9,31 +9,6 @@ Warning: Empty keyword or URL on line 16
 Loaded 13 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
-File: source/_postsbyyear/2025/unterminated.md
---------------------------------------------------------------------------------
-  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
-    Before: ---
-title: x
---- PHPUnit
-    After:  ---
-title: x
---- [PHPUnit](https://example.com/tdd-with-phpunit/)
-
---------------------------------------------------------------------------------
-File: source/_postsbyyear/2025/empty-frontmatter.md
---------------------------------------------------------------------------------
-  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
-    Before: tter block mentions PHPUnit.
-    After:  tter block mentions [PHPUnit](https://example.com/tdd-with-phpunit/).
-
---------------------------------------------------------------------------------
-File: source/_postsbyyear/2025/no-newline.md
---------------------------------------------------------------------------------
-  [Pest] -> [https://example.com/pest/]
-    Before: newline mentioning Pest
-    After:  newline mentioning [Pest](https://example.com/pest/)
-
---------------------------------------------------------------------------------
 File: source/_postsbyyear/2024/drafts/unicode.md
 --------------------------------------------------------------------------------
   [continuous integration] -> [https://example.com/ci-cd/]
@@ -74,6 +49,31 @@ Double ``Pest`` backticks fool th
     After:  can C++.
 
 Double ``[Pest](https://example.com/pest/)`` backticks fool th
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/empty-frontmatter.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: tter block mentions PHPUnit.
+    After:  tter block mentions [PHPUnit](https://example.com/tdd-with-phpunit/).
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/no-newline.md
+--------------------------------------------------------------------------------
+  [Pest] -> [https://example.com/pest/]
+    Before: newline mentioning Pest
+    After:  newline mentioning [Pest](https://example.com/pest/)
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/unterminated.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: ---
+title: x
+--- PHPUnit
+    After:  ---
+title: x
+--- [PHPUnit](https://example.com/tdd-with-phpunit/)
 
 
 ================================================================================

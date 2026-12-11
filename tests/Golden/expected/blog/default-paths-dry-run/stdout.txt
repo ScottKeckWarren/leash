@@ -9,6 +9,25 @@ Warning: Empty keyword or URL on line 16
 Loaded 13 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
+File: source/_scripts/code.md
+--------------------------------------------------------------------------------
+  [Code Review] -> [https://example.com/blog/code-review-habits/]
+    Before: > is protected, but Code Review out here is not.
+    After:  > is protected, but [Code Review](https://example.com/blog/code-review-habits/) out here is not.
+
+  [continuous integration] -> [https://example.com/ci-cd/]
+    Before: After the fences, continuous integration finally gets linked
+    After:  After the fences, [continuous integration](https://example.com/ci-cd/) finally gets linked
+
+  [Docker] -> [https://example.com/docker/]
+    Before: ore you start, then Docker does the rest.
+
+~~~
+    After:  ore you start, then [Docker](https://example.com/docker/) does the rest.
+
+~~~
+
+--------------------------------------------------------------------------------
 File: source/_scripts/intro.md
 --------------------------------------------------------------------------------
   [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
@@ -67,50 +86,6 @@ Spaced link
     After:  k [Docker] (https://[docker](https://example.com/docker/).com) and Docker aga
 
 --------------------------------------------------------------------------------
-File: source/_scripts/code.md
---------------------------------------------------------------------------------
-  [Code Review] -> [https://example.com/blog/code-review-habits/]
-    Before: > is protected, but Code Review out here is not.
-    After:  > is protected, but [Code Review](https://example.com/blog/code-review-habits/) out here is not.
-
-  [continuous integration] -> [https://example.com/ci-cd/]
-    Before: After the fences, continuous integration finally gets linked
-    After:  After the fences, [continuous integration](https://example.com/ci-cd/) finally gets linked
-
-  [Docker] -> [https://example.com/docker/]
-    Before: ore you start, then Docker does the rest.
-
-~~~
-    After:  ore you start, then [Docker](https://example.com/docker/) does the rest.
-
-~~~
-
---------------------------------------------------------------------------------
-File: source/_postsbyyear/2025/unterminated.md
---------------------------------------------------------------------------------
-  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
-    Before: ---
-title: x
---- PHPUnit
-    After:  ---
-title: x
---- [PHPUnit](https://example.com/tdd-with-phpunit/)
-
---------------------------------------------------------------------------------
-File: source/_postsbyyear/2025/empty-frontmatter.md
---------------------------------------------------------------------------------
-  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
-    Before: tter block mentions PHPUnit.
-    After:  tter block mentions [PHPUnit](https://example.com/tdd-with-phpunit/).
-
---------------------------------------------------------------------------------
-File: source/_postsbyyear/2025/no-newline.md
---------------------------------------------------------------------------------
-  [Pest] -> [https://example.com/pest/]
-    Before: newline mentioning Pest
-    After:  newline mentioning [Pest](https://example.com/pest/)
-
---------------------------------------------------------------------------------
 File: source/_postsbyyear/2024/drafts/unicode.md
 --------------------------------------------------------------------------------
   [continuous integration] -> [https://example.com/ci-cd/]
@@ -151,6 +126,31 @@ Double ``Pest`` backticks fool th
     After:  can C++.
 
 Double ``[Pest](https://example.com/pest/)`` backticks fool th
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/empty-frontmatter.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: tter block mentions PHPUnit.
+    After:  tter block mentions [PHPUnit](https://example.com/tdd-with-phpunit/).
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/no-newline.md
+--------------------------------------------------------------------------------
+  [Pest] -> [https://example.com/pest/]
+    Before: newline mentioning Pest
+    After:  newline mentioning [Pest](https://example.com/pest/)
+
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2025/unterminated.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: ---
+title: x
+--- PHPUnit
+    After:  ---
+title: x
+--- [PHPUnit](https://example.com/tdd-with-phpunit/)
 
 
 ================================================================================

@@ -13,7 +13,8 @@ use SplFileInfo;
  * Expands files and directories into the markdown files to process.
  *
  * Files are yielded lazily so that warnings appear in the output at the
- * point the offending path is reached.
+ * point the offending path is reached. Files found in a directory are sorted
+ * by path, so the output doesn't depend on the filesystem's directory order.
  */
 final class MarkdownFinder
 {
@@ -46,19 +47,25 @@ final class MarkdownFinder
     }
 
     /**
-     * @return iterable<string>
+     * @return list<string>
      */
-    private function walk(string $directory): iterable
+    private function walk(string $directory): array
     {
         $iterator = new RecursiveIteratorIterator(
             new RecursiveDirectoryIterator($directory, RecursiveDirectoryIterator::SKIP_DOTS)
         );
 
+        $files = [];
+
         /** @var SplFileInfo $file */
         foreach ($iterator as $file) {
             if ($file->getExtension() === self::EXTENSION) {
-                yield $file->getPathname();
+                $files[] = $file->getPathname();
             }
         }
+
+        sort($files, SORT_STRING);
+
+        return $files;
     }
 }
