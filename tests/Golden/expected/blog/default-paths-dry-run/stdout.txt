@@ -100,6 +100,10 @@ Testing the blog with [cont
 
 [Testing](https://example.com/blog/testing/) the blog with [cont
 
+  [blog] -> [https://example.com/]
+    Before: /blog/testing/) the blog with [continuous in
+    After:  /blog/testing/) the [blog](https://example.com/) with [continuous in
+
   [2024] -> [https://example.com/archive/2024/]
     Before: xample.com/ci-cd/): 2024 was a big year.
     After:  xample.com/ci-cd/): [2024](https://example.com/archive/2024/) was a big year.
@@ -183,6 +187,29 @@ An episode buffer on its own gets the
 An [episode buffer](https://example.com/blog/the-one-episode-buffer) on its own gets the
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/long-links.md
+--------------------------------------------------------------------------------
+  [Pest] -> [https://example.com/pest/]
+    Before: efore you write any Pest tests.
+
+Now grammar
+    After:  efore you write any [Pest](https://example.com/pest/) tests.
+
+Now grammar
+
+  [Docker] -> [https://example.com/docker/]
+    Before: linked, and so does Docker.
+    After:  linked, and so does [Docker](https://example.com/docker/).
+
+  [grammarly] -> [https://www.grammarly.com/]
+    Before: /pest/) tests.
+
+Now grammarly gets linked, and so
+    After:  /pest/) tests.
+
+Now [grammarly](https://www.grammarly.com/) gets linked, and so
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/urls.md
 --------------------------------------------------------------------------------
   [Docker] -> [https://example.com/docker/]
@@ -206,8 +233,8 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 29
-  Files modified: 11
+  Total replacements: 33
+  Files modified: 12
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.
