@@ -6,7 +6,7 @@ Warning: Invalid format on line 13: this line has no colon
 Warning: Empty keyword or URL on line 14
 Warning: Empty keyword or URL on line 15
 Warning: Empty keyword or URL on line 16
-Loaded 13 keywords from keywords.txt
+Loaded 14 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
 File: source/_scripts/code.md
@@ -159,11 +159,34 @@ File: source/_postsbyyear/2026/blank-after-frontmatter.md
     Before: This post is about Docker, and the blank line
     After:  This post is about [Docker](https://example.com/docker/), and the blank line
 
+--------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/hyphenated.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: images.
+The build--PHPUnit--runs first.
+A cafÃ
+    After:  images.
+The build--[PHPUnit](https://example.com/tdd-with-phpunit/)--runs first.
+A cafÃ
+
+  [Docker] -> [https://example.com/docker/]
+    Before: gets the link.
+Ship Docker- and Kubernetes-bas
+    After:  gets the link.
+Ship [Docker](https://example.com/docker/)- and Kubernetes-bas
+
+  [episode buffer] -> [https://example.com/blog/the-one-episode-buffer]
+    Before: ker-based build.
+An episode buffer on its own gets the
+    After:  ker-based build.
+An [episode buffer](https://example.com/blog/the-one-episode-buffer) on its own gets the
+
 
 ================================================================================
 Summary:
-  Total replacements: 23
-  Files modified: 9
+  Total replacements: 26
+  Files modified: 10
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.

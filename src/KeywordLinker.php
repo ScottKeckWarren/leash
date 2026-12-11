@@ -12,7 +12,8 @@ use Leash\Rules\SkipRule;
 
 /**
  * Turns the first unprotected, whole-word, case-insensitive occurrence of a
- * keyword into a markdown link.
+ * keyword into a markdown link. A keyword never matches part of a hyphenated
+ * compound such as "one-episode buffer".
  */
 final class KeywordLinker
 {
@@ -47,7 +48,7 @@ final class KeywordLinker
         foreach ($matches[0] as [$matchText, $position]) {
             $length = strlen($matchText);
 
-            if ($this->isProtected($content, $position, $length)) {
+            if ($this->isInCompound($content, $position, $length) || $this->isProtected($content, $position, $length)) {
                 continue;
             }
 
@@ -66,6 +67,59 @@ final class KeywordLinker
         }
 
         return null;
+    }
+
+    /**
+     * A hyphen joining the match to another word means it sits inside a
+     * compound like "one-episode buffer", so it isn't a whole word. A hyphen
+     * with no word beyond it ("--" dashes, "Docker- and") doesn't count.
+     */
+    private function isInCompound(string $content, int $position, int $length): bool
+    {
+        $end = $position + $length;
+
+        return ($position >= 2 && $content[$position - 1] === '-' && self::isWordChar(self::charEndingAt($content, $position - 2)))
+            || (($content[$end] ?? '') === '-' && self::isWordChar(self::charStartingAt($content, $end + 1)));
+    }
+
+    /**
+     * Checked one character at a time, in UTF-8 mode, so "café-" joins a
+     * compound without adding /u to the main pattern, which would change what
+     * \b means and fail on files that aren't valid UTF-8.
+     */
+    private static function isWordChar(string $char): bool
+    {
+        return preg_match('/^[\p{L}\p{M}\p{N}_]$/u', $char) === 1;
+    }
+
+    /** The UTF-8 character whose last byte is at $index. */
+    private static function charEndingAt(string $content, int $index): string
+    {
+        $start = $index;
+
+        while ($start > 0 && $index - $start < 3 && (ord($content[$start]) & 0xC0) === 0x80) {
+            $start--;
+        }
+
+        return substr($content, $start, $index - $start + 1);
+    }
+
+    /** The UTF-8 character whose first byte is at $index, or '' past the end. */
+    private static function charStartingAt(string $content, int $index): string
+    {
+        if (!isset($content[$index])) {
+            return '';
+        }
+
+        $lead = ord($content[$index]);
+        $length = match (true) {
+            $lead < 0xC0 => 1,
+            $lead < 0xE0 => 2,
+            $lead < 0xF0 => 3,
+            default => 4,
+        };
+
+        return substr($content, $index, $length);
     }
 
     private function isProtected(string $content, int $position, int $length): bool
