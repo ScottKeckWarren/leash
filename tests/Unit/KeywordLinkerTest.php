@@ -121,6 +121,15 @@ it('does not match inside autolinks, bare URLs or link URLs', function () {
         ->and(linker()->linkFirst($content, 'grammarly', 'u'))->toBeNull();
 });
 
+it('does not match inside HTML tag attributes but links text between tags', function () {
+    $content = '<img src="/a.jpeg" alt="Measure what you control: downloads">'
+        . "\n<p>Measure what you control.</p>";
+
+    expect(linker()->linkFirst($content, 'measure what you control', 'u')->content)
+        ->toBe('<img src="/a.jpeg" alt="Measure what you control: downloads">'
+            . "\n<p>[Measure what you control](u).</p>");
+});
+
 it('links a keyword after a URL on the same line', function () {
     expect(linker()->linkFirst('<https://app.grammarly.com/> and grammarly', 'grammarly', 'u')->content)
         ->toBe('<https://app.grammarly.com/> and [grammarly](u)');

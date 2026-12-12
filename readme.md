@@ -17,7 +17,7 @@ The script has been rebuilt as namespaced classes under `src/` with a `bin/leash
 - Replaces the **first** occurrence of each keyword per file with `[keyword](url)`, keeping the original casing
 - Matches whole words only, ignoring case, and never where a hyphen, dot, slash or `@` joins the keyword to another word: `episode buffer` doesn't match inside `one-episode buffer`, `grammarly` doesn't match inside `app.grammarly.com`, and `docker` doesn't match inside `src/docker`
 - Leaves YAML frontmatter alone
-- Skips inline code, fenced code blocks, `<code>` tags, existing markdown links, autolinks (`<https://...>`) and bare URLs (`https://...` up to the next space)
+- Skips inline code, fenced code blocks, `<code>` tags, text inside HTML tags (attributes such as `alt` and `title`), existing markdown links, autolinks (`<https://...>`) and bare URLs (`https://...` up to the next space)
 - Shows a before/after preview of every change, with a `--dry-run` mode that writes nothing
 
 ## Keywords File

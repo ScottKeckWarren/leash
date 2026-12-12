@@ -35,7 +35,7 @@ The flow is `bin/leash` → `Console\Application` → `LinkCreator`, which pulls
 - `KeywordLoader` returns `list<Keyword>` in file order. A duplicate keyword keeps its first position and takes the last URL. Numeric keywords are cast back to strings because PHP turns them into integer array keys.
 - `DocumentLinker` splits off frontmatter (`Markdown\Frontmatter`) and applies keywords **one after another to the body**. Each keyword sees the links the earlier ones inserted, so the link rule is what stops a later keyword from matching inside an earlier link's URL.
 - `KeywordLinker::linkFirst` runs a `\b...\b` case-insensitive match, keeps the original casing, and links the first occurrence that no `Rules\SkipRule` rejects. It also builds the ±20-byte preview context (`Replacement`).
-- `Rules\*` are five heuristics computed over the whole body: inline code, fenced code, markdown links, `<code>` tags and URLs (autolinks and bare `http(s)` URLs). To add a rule, implement `SkipRule` and register it in `KeywordLinker::withDefaultRules()`.
+- `Rules\*` are six heuristics computed over the whole body: inline code, fenced code, markdown links, `<code>` tags, HTML tags (name and attributes) and URLs (autolinks and bare `http(s)` URLs). To add a rule, implement `SkipRule` and register it in `KeywordLinker::withDefaultRules()`.
 - `MarkdownFinder` is a generator, so path warnings appear in the output at the point each path is reached. Changing this changes output ordering (and the golden files).
 - All output goes through `Output\Output`. Tests use `BufferedOutput`; the binary uses `StreamOutput(STDOUT)`. Output changes show up in the golden files (see Tests).
 
