@@ -123,3 +123,22 @@ it('changes nothing but the inserted link when the body starts with a blank line
     expect($result->content)->toBe("---\ntitle: x\n---\n\nWe talk about [podfade](https://x.test/podfade) here.\n")
         ->and(str_replace(['[podfade](https://x.test/podfade)'], ['podfade'], $result->content))->toBe($content);
 });
+
+it('links the first mention outside a heading', function () {
+    $result = documentLinker()->link(
+        "### Perfectionism at the worst possible moment\nPerfectionism shows up at the worst possible moment.\n",
+        [new Keyword('perfectionism', 'https://x.test/trap')],
+    );
+
+    expect($result->content)->toBe(
+        "### Perfectionism at the worst possible moment\n[Perfectionism](https://x.test/trap) shows up at the worst possible moment.\n"
+    );
+});
+
+it('leaves a keyword alone when only headings mention it', function () {
+    $content = "## The Week I Almost Became Another Podfade Statistic\n\nWhat decision fatigue is\n---\n\nText.\n";
+    $result = documentLinker()->link($content, [new Keyword('podfade', 'u'), new Keyword('decision fatigue', 'v')]);
+
+    expect($result->changed())->toBeFalse()
+        ->and($result->content)->toBe($content);
+});
