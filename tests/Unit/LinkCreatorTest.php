@@ -76,3 +76,38 @@ it('prints the summary after any path warnings', function () {
 
     expect($this->output->fetch())->toStartWith("Warning: Path not found: missing\n\n" . str_repeat('=', 80));
 });
+
+it('skips keywords whose URL points at the file being processed, and only there', function () {
+    file_put_contents($self = $this->dir . '/2026-05-24-gtd.md', "GTD needs a weekly review and phpunit\n");
+    file_put_contents($other = $this->dir . '/other.md', "GTD needs a weekly review\n");
+
+    creator($this, false)->run([
+        new Keyword('GTD', 'https://x.test/blog/2026-05-24-gtd'),
+        new Keyword('weekly review', 'https://x.test/blog/2026-05-24-gtd/'),
+        ...$this->keywords,
+    ], [$self, $other]);
+
+    expect(file_get_contents($self))->toBe("GTD needs a weekly review and [phpunit](https://x.test/p)\n")
+        ->and(file_get_contents($other))->toBe("[GTD](https://x.test/blog/2026-05-24-gtd) needs a weekly review\n")
+        ->and($this->output->fetch())->toContain("  Total replacements: 2\n  Files modified: 2\n");
+});
+
+it('does not report a file whose only keywords point at itself', function () {
+    file_put_contents($file = $this->dir . '/gtd.md', "All about GTD\n");
+
+    creator($this, false)->run([new Keyword('GTD', 'https://x.test/gtd/')], [$file]);
+
+    expect(file_get_contents($file))->toBe("All about GTD\n")
+        ->and($this->output->fetch())->not->toContain('File:');
+});
+
+it('still links a shorter keyword inside a phrase that was skipped as a self-link', function () {
+    file_put_contents($file = $this->dir . '/batch.md', "Batch recording is fun\n");
+
+    creator($this, false)->run([
+        new Keyword('Batch recording', 'https://x.test/batch/'),
+        new Keyword('recording', 'https://x.test/recording/'),
+    ], [$file]);
+
+    expect(file_get_contents($file))->toBe("Batch [recording](https://x.test/recording/) is fun\n");
+});

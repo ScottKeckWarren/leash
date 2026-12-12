@@ -181,6 +181,13 @@ Now [testing](https://example.com/blog/testing/) and Pest get linked
     After:  note about [nested] [Docker](https://example.com/docker/) brackets] is not a
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/gtd.md
+--------------------------------------------------------------------------------
+  [podfade] -> [https://example.com/blog/podfade]
+    Before: u are on the way to podfade.
+    After:  u are on the way to [podfade](https://example.com/blog/podfade).
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/html-attributes.md
 --------------------------------------------------------------------------------
   [testing] -> [https://example.com/blog/testing/]
@@ -280,8 +287,8 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 42
-  Files modified: 15
+  Total replacements: 43
+  Files modified: 16
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.
