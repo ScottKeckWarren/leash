@@ -87,6 +87,23 @@ File: source/_postsbyyear/2026/blank-after-frontmatter.md
     After:  This post is about [Docker](https://example.com/docker/), and the blank line
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/bracketed-link-text.md
+--------------------------------------------------------------------------------
+  [testing] -> [https://example.com/blog/testing/]
+    Before: nked inside it.
+Now testing and Pest get linked
+    After:  nked inside it.
+Now [testing](https://example.com/blog/testing/) and Pest get linked
+
+  [Pest] -> [https://example.com/pest/]
+    Before: /blog/testing/) and Pest get linked too.
+    After:  /blog/testing/) and [Pest](https://example.com/pest/) get linked too.
+
+  [Docker] -> [https://example.com/docker/]
+    Before: note about [nested] Docker brackets] is not a
+    After:  note about [nested] [Docker](https://example.com/docker/) brackets] is not a
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/hyphenated.md
 --------------------------------------------------------------------------------
   [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
@@ -156,8 +173,8 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 21
-  Files modified: 9
+  Total replacements: 24
+  Files modified: 10
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.
