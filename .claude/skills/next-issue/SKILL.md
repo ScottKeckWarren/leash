@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Next issue
 
-Work one milestone issue from pick to a reviewed, green pull request, open it in Safari, then stop so Scott can verify it. Never merge.
+Work one milestone issue from pick to a reviewed, green pull request, open it in Safari, turn what this run taught you into a lessons PR, then stop so Scott can verify both. Never merge.
 
 ## 1. Find the milestone and release branch
 
@@ -15,7 +15,7 @@ Work one milestone issue from pick to a reviewed, green pull request, open it in
 
 ## 2. Make sure the previous issue is finished
 
-Issues are done one at a time, each building on the last. Run `gh pr list --base <release branch> --state open --json number,title,headRefName,url`. If any PR into the release branch is open, stop: report it and say it needs merging (or closing) first, since the next fix should build on it. Don't start a second one.
+Issues are done one at a time, each building on the last. Run `gh pr list --base <release branch> --state open --json number,title,headRefName,url`. If any PR into the release branch is open, stop: report it and say it needs merging (or closing) first, since the next fix should build on it. Don't start a second one. This includes a `lessons-issue-<n>` PR from step 11: the next run should start with those lessons in place.
 
 ## 3. Pick the issue
 
@@ -90,4 +90,22 @@ The PR is ready for Scott's review only when all three hold: tests pass locally,
 open -a Safari "<PR url>"
 ```
 
-Report the PR link, the issue, a short summary of the behavior change, and what to look at when verifying. Then stop. Don't merge, and don't start the next issue.
+Report the PR link, the issue, a short summary of the behavior change, and what to look at when verifying. If the PR has a **Not in this PR** section with items that no existing issue covers, list them and offer to open a GitHub issue for each (no milestone unless Scott names one). Open only the ones he confirms.
+
+## 11. Learn from this run
+
+Run the `what-did-i-learn` skill (Skill tool) on this session, then follow its steps: it ranks the friction, applies the changes over 70%, and asks Scott about the 50 to 70% ones. Count the code-review rounds in step 7 as evidence too: a finding that a checklist in CLAUDE.md or this skill would have prevented belongs there.
+
+If it changed files in this repo (CLAUDE.md, this skill, scripts), ship them as their own PR, separate from the issue's PR, so Scott can review each on its own:
+
+```bash
+git stash push -m lessons -- <changed files>
+git switch -c lessons-issue-<n> origin/<release branch>
+git stash pop
+```
+
+If the issue's PR touched the same lines, base the branch on the issue branch instead and say so in the PR. Commit with a message that names the issue the lessons came from (no `Fixes` line), push, and open the PR with `gh pr create --base <release branch> --milestone <milestone title> --title "Lessons from issue #<n>: <summary>"`. Body: one line per change with its file and why (the evidence from the session), then the suggestions that were skipped or under 50%. Wait for CI as in step 9, then open it in Safari next to the issue's PR.
+
+Changes outside the repo (`~/.claude/CLAUDE.md`, SOFA posts) don't go in the PR: list them in the report. If nothing changed in the repo, say so and skip the PR.
+
+Then stop. Don't merge, and don't start the next issue.

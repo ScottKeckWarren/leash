@@ -36,6 +36,11 @@ The flow is `bin/leash` → `Console\Application` → `LinkCreator`, which pulls
 - `DocumentLinker` splits off frontmatter (`Markdown\Frontmatter`) and applies keywords **one after another to the body**. Each keyword sees the links the earlier ones inserted, so the link rule is what stops a later keyword from matching inside an earlier link's URL.
 - `KeywordLinker::linkFirst` runs a `\b...\b` case-insensitive match, keeps the original casing, and links the first occurrence that no `Rules\SkipRule` rejects. It also builds the ±20-byte preview context (`Replacement`).
 - `Rules\*` are six heuristics computed over the whole body: inline code, fenced code, markdown links, `<code>` tags, HTML tags (name and attributes) and URLs (autolinks and bare `http(s)` URLs). To add a rule, implement `SkipRule` and register it in `KeywordLinker::withDefaultRules()`.
+- New skip rule checklist (each item cost a review round on `HtmlTagRule`):
+  - `skips()` runs once per candidate match, so a whole-body scan per call is quadratic. Work out the spans once per content string, cache them, and add a timing test (see `MarkdownLinkRuleTest` and `HtmlTagRuleTest`).
+  - Accept CRLF (`\r?\n`), don't let a span cross a blank line, and allow blockquote markers (`> `) at the start of a continuation line.
+  - Ignore a span that starts inside a code span. Find code spans the CommonMark way (a backtick run closed by a run of the same length in the same paragraph), not by backtick parity.
+  - Check edge cases against the CommonMark spec before writing the test. For example, `<limit and x >` is a valid raw HTML tag, and a line starting with `<p>` opens an HTML block where markdown isn't rendered, so don't use one in a fixture meant to show a link.
 - `MarkdownFinder` is a generator, so path warnings appear in the output at the point each path is reached. Changing this changes output ordering (and the golden files).
 - All output goes through `Output\Output`. Tests use `BufferedOutput`; the binary uses `StreamOutput(STDOUT)`. Output changes show up in the golden files (see Tests).
 
