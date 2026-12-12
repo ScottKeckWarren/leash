@@ -27,7 +27,12 @@ final class LinkCreator
         $filesModified = 0;
 
         foreach ($this->finder->find($paths) as $filePath) {
-            $document = $this->linker->link(file_get_contents($filePath), $keywords);
+            // A link from a page to itself is no use to the reader.
+            $linkable = array_values(array_filter(
+                $keywords,
+                static fn (Keyword $keyword): bool => !$keyword->pointsAt($filePath),
+            ));
+            $document = $this->linker->link(file_get_contents($filePath), $linkable);
 
             if (!$document->changed()) {
                 continue;
