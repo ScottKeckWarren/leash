@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Leash;
 
 use Leash\Rules\FencedCodeBlockRule;
+use Leash\Rules\HeadingRule;
 use Leash\Rules\HtmlCodeTagRule;
 use Leash\Rules\HtmlTagRule;
 use Leash\Rules\InlineCodeRule;
@@ -42,6 +43,7 @@ final class KeywordLinker
             new HtmlCodeTagRule(),
             new HtmlTagRule(),
             new UrlRule(),
+            new HeadingRule(),
         ]);
     }
 

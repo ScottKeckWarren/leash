@@ -188,6 +188,69 @@ File: source/_postsbyyear/2026/gtd.md
     After:  u are on the way to [podfade](https://example.com/blog/podfade).
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/headings.md
+--------------------------------------------------------------------------------
+  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
+    Before: fade is real. So is PHPUnit.
+
+Meet Daisy
+---
+
+>
+    After:  fade is real. So is [PHPUnit](https://example.com/tdd-with-phpunit/).
+
+Meet Daisy
+---
+
+>
+
+  [Code Review] -> [https://example.com/blog/code-review-habits/]
+    Before: de Review Checklist
+Code review comes before the ch
+    After:  de Review Checklist
+[Code review](https://example.com/blog/code-review-habits/) comes before the ch
+
+  [testing] -> [https://example.com/blog/testing/]
+    Before: esting in a quote
+> Testing in quoted text.
+
+-
+    After:  esting in a quote
+> [Testing](https://example.com/blog/testing/) in quoted text.
+
+-
+
+  [Pest] -> [https://example.com/pest/]
+    Before: in quoted text.
+
+- Pest in a list item
+---
+    After:  in quoted text.
+
+- [Pest](https://example.com/pest/) in a list item
+---
+
+  [Docker] -> [https://example.com/docker/]
+    Before: the checklist, and Docker runs it.
+
+PHPUnit a
+    After:  the checklist, and [Docker](https://example.com/docker/) runs it.
+
+PHPUnit a
+
+  [podfade] -> [https://example.com/blog/podfade]
+    Before: it and
+friends
+===
+
+Podfade is real. So is [PHP
+    After:  it and
+friends
+===
+
+[Podfade](https://example.com/blog/podfade) is real. So is [PHP
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/html-attributes.md
 --------------------------------------------------------------------------------
   [testing] -> [https://example.com/blog/testing/]
@@ -287,8 +350,8 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 43
-  Files modified: 16
+  Total replacements: 49
+  Files modified: 17
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.

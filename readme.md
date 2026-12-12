@@ -19,6 +19,7 @@ The script has been rebuilt as namespaced classes under `src/` with a `bin/leash
 - Never links a file to itself: a keyword is skipped when the last part of its URL's path is the file's name without `.md`, so `https://example.com/blog/my-post/` is never linked in `my-post.md`. Case, a trailing slash, the query and the fragment are ignored, and so is the host, so a page on another site with the same last part is skipped too
 - Matches whole words only, ignoring case, and never where a hyphen, dot, slash or `@` joins the keyword to another word: `episode buffer` doesn't match inside `one-episode buffer`, `grammarly` doesn't match inside `app.grammarly.com`, and `docker` doesn't match inside `src/docker`
 - Leaves YAML frontmatter alone
+- Never links inside a heading (`## Title`, or text underlined with `===` or `---`): the first mention in the text gets the link instead
 - Skips inline code, fenced code blocks, `<code>` tags, text inside HTML tags (attributes such as `alt` and `title`), existing markdown links, autolinks (`<https://...>`) and bare URLs (`https://...` up to the next space)
 - Shows a before/after preview of every change, with a `--dry-run` mode that writes nothing
 
