@@ -4,7 +4,7 @@ Warning: Invalid format on line 13: this line has no colon
 Warning: Empty keyword or URL on line 14
 Warning: Empty keyword or URL on line 15
 Warning: Empty keyword or URL on line 16
-Loaded 16 keywords from keywords.txt
+Loaded 21 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
 File: source/_scripts/intro.md
@@ -45,19 +45,8 @@ PHPUnit is great. Pest buil
 
 [PHPUnit](https:/
 
---------------------------------------------------------------------------------
-File: source/_scripts/intro.md
---------------------------------------------------------------------------------
-  [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
-    Before: eat. Pest builds on PHPUnit. We love [Code Revi
-    After:  eat. Pest builds on [PHPUnit](https://example.com/tdd-with-phpunit/). We love [Code Revi
-
-  [Pest] -> [https://example.com/pest/]
-    Before: plicate/) is great. Pest builds on [PHPUnit]
-    After:  plicate/) is great. [Pest](https://example.com/pest/) builds on [PHPUnit]
-
 
 ================================================================================
 Summary:
-  Total replacements: 8
-  Files modified: 2
+  Total replacements: 6
+  Files modified: 1

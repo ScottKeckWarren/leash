@@ -4,7 +4,7 @@ Warning: Invalid format on line 13: this line has no colon
 Warning: Empty keyword or URL on line 14
 Warning: Empty keyword or URL on line 15
 Warning: Empty keyword or URL on line 16
-Loaded 16 keywords from keywords.txt
+Loaded 21 keywords from keywords.txt
 
 --------------------------------------------------------------------------------
 File: source/_scripts/code.md
@@ -244,6 +244,17 @@ Now grammarly gets linked, and so
 Now [grammarly](https://www.grammarly.com/) gets linked, and so
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/repeated-urls.md
+--------------------------------------------------------------------------------
+  [Docker] -> [https://example.com/docker/]
+    Before: o link a word, then Docker gets linked here.
+    After:  o link a word, then [Docker](https://example.com/docker/) gets linked here.
+
+  [GTD] -> [https://example.com/blog/gtd/]
+    Before: ing Things Done, or GTD, only works with a
+    After:  ing Things Done, or [GTD](https://example.com/blog/gtd/), only works with a
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/urls.md
 --------------------------------------------------------------------------------
   [Docker] -> [https://example.com/docker/]
@@ -267,5 +278,5 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 40
-  Files modified: 14
+  Total replacements: 42
+  Files modified: 15
