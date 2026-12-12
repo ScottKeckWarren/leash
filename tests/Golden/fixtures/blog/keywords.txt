@@ -22,3 +22,8 @@ Café: https://example.com/cafe/
 episode buffer: https://example.com/blog/the-one-episode-buffer
 grammarly: https://www.grammarly.com/
 UnleashedPodcasts.com: https://unleashedpodcasts.com
+podfade: https://example.com/blog/podfade
+Daisy: https://example.com/meet-daisy
+GTD: https://example.com/blog/gtd/
+Getting Things Done: https://Example.com/blog/gtd
+weekly review: https://example.com/blog/gtd/
