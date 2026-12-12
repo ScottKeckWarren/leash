@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Leash\Rules;
 
+use Leash\Markdown\CodeSpans;
+
 /**
  * Skips matches inside an HTML tag, from "<tagname" (or "</tagname") to its
  * closing ">": the tag name and every attribute, such as an <img> alt or an
@@ -30,9 +32,6 @@ final class HtmlTagRule implements SkipRule
 
     /** A quoted value's characters: anything but the quote or a blank line. */
     private const IN_QUOTES = '(?:[^%1$s\n]|\n(?![ \t]*+\r?\n))*+';
-
-    /** A blank line, which ends a paragraph and so any code span or tag. */
-    private const BLANK_LINE = '/\n[ \t]*\r?\n/';
 
     private readonly string $pattern;
 
@@ -93,7 +92,7 @@ final class HtmlTagRule implements SkipRule
             return $this->cachedTags;
         }
 
-        $codeSpans = self::codeSpansIn($content);
+        $codeSpans = CodeSpans::in($content);
         $code = 0;
         $tags = [];
         $offset = 0;
@@ -121,46 +120,5 @@ final class HtmlTagRule implements SkipRule
         $this->cachedTags = $tags;
 
         return $tags;
-    }
-
-    /**
-     * The [start, end) byte spans of every code span in $content, in order,
-     * found the way CommonMark does: a run of backticks opens a span that the
-     * next run of exactly the same length closes, within the same paragraph.
-     * A run with no such closer is plain text. So a stray backtick earlier in
-     * the file doesn't hide later tags, as counting every backtick would.
-     *
-     * @return list<array{int, int}>
-     */
-    private static function codeSpansIn(string $content): array
-    {
-        $spans = [];
-        $offset = 0;
-
-        // Where each paragraph ends: every blank line, then the end of the content.
-        preg_match_all(self::BLANK_LINE, $content, $blanks, PREG_OFFSET_CAPTURE);
-        $paragraphEnds = [...array_column($blanks[0], 1), strlen($content)];
-        $paragraph = 0;
-
-        while (preg_match('/`+/', $content, $open, PREG_OFFSET_CAPTURE, $offset) === 1) {
-            [$run, $openStart] = $open[0];
-            $afterOpen = $openStart + strlen($run);
-            $found = preg_match('/(?<!`)' . $run . '(?!`)/', $content, $close, PREG_OFFSET_CAPTURE, $afterOpen) === 1;
-
-            while ($paragraphEnds[$paragraph] < $afterOpen) {
-                $paragraph++;
-            }
-
-            if (!$found || $close[0][1] > $paragraphEnds[$paragraph]) {
-                $offset = $afterOpen;
-
-                continue;
-            }
-
-            $offset = $close[0][1] + strlen($run);
-            $spans[] = [$openStart, $offset];
-        }
-
-        return $spans;
     }
 }

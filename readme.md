@@ -15,6 +15,7 @@ The script has been rebuilt as namespaced classes under `src/` with a `bin/leash
 - Reads a `keywords.txt` file of `keyword: url` pairs
 - Walks markdown files in the directories you choose, or processes the single files you pass in
 - Replaces the **first** occurrence of each keyword per file with `[keyword](url)`, keeping the original casing
+- Links each URL at most once per file: a keyword is skipped when the file already links its URL (an inline link, a reference definition, an autolink or an `<a href>`, anywhere in the file) or an earlier keyword with the same URL was linked. URLs match ignoring the case of the scheme and host and any trailing slash
 - Matches whole words only, ignoring case, and never where a hyphen, dot, slash or `@` joins the keyword to another word: `episode buffer` doesn't match inside `one-episode buffer`, `grammarly` doesn't match inside `app.grammarly.com`, and `docker` doesn't match inside `src/docker`
 - Leaves YAML frontmatter alone
 - Skips inline code, fenced code blocks, `<code>` tags, text inside HTML tags (attributes such as `alt` and `title`), existing markdown links, autolinks (`<https://...>`) and bare URLs (`https://...` up to the next space)
@@ -66,7 +67,7 @@ To turn the script into a reusable package:
 3. ~~**Project layout**: split the single script into `src/` classes under a namespace, with a thin CLI entry point.~~ Done.
 4. ~~**Tests**: cover the skip rules (code blocks, inline code, existing links, frontmatter) with PHPUnit or Pest.~~ Done (Pest).
 5. **Known issues**:
-   - Duplicate keywords that differ only in case (`phpunit` and `PHPUnit`) both get linked, because matching ignores case.
+   - Duplicate keywords that differ only in case (`phpunit` and `PHPUnit`) both get linked when they have different URLs, because matching ignores case.
    - Detection of inline code and existing links uses heuristics and can misfire on unusual markdown.
 6. **Nice to have**: exit codes for CI (fail when unlinked keywords exist), and a per-keyword limit instead of the fixed "first occurrence only" rule.
 
