@@ -181,6 +181,25 @@ Now [testing](https://example.com/blog/testing/) and Pest get linked
     After:  note about [nested] [Docker](https://example.com/docker/) brackets] is not a
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/html-attributes.md
+--------------------------------------------------------------------------------
+  [testing] -> [https://example.com/blog/testing/]
+    Before: </em>, <b class="x">testing</b>, Pest and gramm
+    After:  </em>, <b class="x">[testing](https://example.com/blog/testing/)</b>, Pest and gramm
+
+  [Pest] -> [https://example.com/pest/]
+    Before: blog/testing/)</b>, Pest and grammarly get l
+    After:  blog/testing/)</b>, [Pest](https://example.com/pest/) and grammarly get l
+
+  [Docker] -> [https://example.com/docker/]
+    Before: n tags is fine: <em>Docker</em>, <b class="x">
+    After:  n tags is fine: <em>[Docker](https://example.com/docker/)</em>, <b class="x">
+
+  [grammarly] -> [https://www.grammarly.com/]
+    Before: mple.com/pest/) and grammarly get linked here.
+    After:  mple.com/pest/) and [grammarly](https://www.grammarly.com/) get linked here.
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/hyphenated.md
 --------------------------------------------------------------------------------
   [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
@@ -250,8 +269,8 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 36
-  Files modified: 13
+  Total replacements: 40
+  Files modified: 14
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.

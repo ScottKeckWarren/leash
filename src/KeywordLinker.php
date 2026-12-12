@@ -6,6 +6,7 @@ namespace Leash;
 
 use Leash\Rules\FencedCodeBlockRule;
 use Leash\Rules\HtmlCodeTagRule;
+use Leash\Rules\HtmlTagRule;
 use Leash\Rules\InlineCodeRule;
 use Leash\Rules\MarkdownLinkRule;
 use Leash\Rules\SkipRule;
@@ -39,6 +40,7 @@ final class KeywordLinker
             new FencedCodeBlockRule(),
             new MarkdownLinkRule(),
             new HtmlCodeTagRule(),
+            new HtmlTagRule(),
             new UrlRule(),
         ]);
     }
