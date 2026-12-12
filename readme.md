@@ -16,6 +16,7 @@ The script has been rebuilt as namespaced classes under `src/` with a `bin/leash
 - Walks markdown files in the directories you choose, or processes the single files you pass in
 - Replaces the **first** occurrence of each keyword per file with `[keyword](url)`, keeping the original casing
 - Links each URL at most once per file: a keyword is skipped when the file already links its URL (an inline link, a reference definition, an autolink or an `<a href>`, anywhere in the file) or an earlier keyword with the same URL was linked. URLs match ignoring the case of the scheme and host and any trailing slash
+- Never links a file to itself: a keyword is skipped when the last part of its URL's path is the file's name without `.md`, so `https://example.com/blog/my-post/` is never linked in `my-post.md`. Case, a trailing slash, the query and the fragment are ignored, and so is the host, so a page on another site with the same last part is skipped too
 - Matches whole words only, ignoring case, and never where a hyphen, dot, slash or `@` joins the keyword to another word: `episode buffer` doesn't match inside `one-episode buffer`, `grammarly` doesn't match inside `app.grammarly.com`, and `docker` doesn't match inside `src/docker`
 - Leaves YAML frontmatter alone
 - Skips inline code, fenced code blocks, `<code>` tags, text inside HTML tags (attributes such as `alt` and `title`), existing markdown links, autolinks (`<https://...>`) and bare URLs (`https://...` up to the next space)
