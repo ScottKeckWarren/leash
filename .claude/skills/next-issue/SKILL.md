@@ -10,22 +10,39 @@ Work one milestone issue from pick to a reviewed, green pull request, open it in
 
 ## 1. Find the milestone
 
-- `gh api repos/{owner}/{repo}/milestones?state=open` lists open milestones. The current milestone is the open one with the earliest `due_on`, or the lowest `number` when none has a due date. If that's still ambiguous, ask.
-- All work goes into `main`: branch from it and open every PR against it. A release is a tag on `main`, so there's no release branch.
-- v0.2 started on `release/0.2`. If `git ls-remote --heads origin 'release/*'` still lists a branch, stop: `main` may be missing its fixes. Offer to open a PR from it into `main`, with one `Closes #<n>` line for each milestone issue it fixes that is still open. Tell Scott to merge it with a rebase or a merge commit, not a squash, so each fix keeps its own commit, and to delete the branch afterwards.
+- `gh api repos/{owner}/{repo}/milestones?state=open` lists open milestones. The current milestone is the open one with the earliest `due_on`, or the lowest `number` when none has a due date. If that's still ambiguous, ask. If no milestone is open, go to "Set up the next milestone" in step 3.
+- All work goes into `main`: branch from it and open every PR against it. A release is a tag on `main`, so there's no release branch. Cut one from a version's tag only to patch that version after `main` has moved on.
 
 ## 2. Make sure the previous issue is finished
 
-Issues are done one at a time, each building on the last. Run `gh pr list --state open --json number,title,headRefName,baseRefName,url`. If any `issue-*` or `lessons-issue-*` PR is open, stop: report it and say it needs merging (or closing) first, since the next fix should build on it. Don't start a second one. This includes a `lessons-issue-<n>` PR from step 11: the next run should start with those lessons in place.
+Issues are done one at a time, each building on the last. Run `gh pr list --state open --json number,title,headRefName,baseRefName,url`. If any `issue-*` or `lessons-*` PR is open, stop: report it and say it needs merging (or closing) first, since the next fix should build on it. Don't start a second one. This includes a `lessons-*` PR from step 11: the next run should start with those lessons in place.
 
 ## 3. Pick the issue
 
 - If an issue number was passed as an argument, use it (it must be open and in the milestone).
 - Otherwise read the milestone description. A line `Order: #7, #8, ...` gives the order. Issues in the milestone that aren't listed come after, lowest number first. With no `Order:` line, go lowest number first.
 - Skip closed issues. `Closes #<n>` in a PR closes its issue when the PR merges into `main`. If an issue is still open but has a **merged** PR from a branch named `issue-<n>-*` (`gh pr list --state merged --json number,headRefName`), skip it too and mention it.
-- If nothing is left, the milestone is ready to release. Say so and offer to tag `main` (`v0.2` → `v0.2.0`) and close the milestone. Do neither until Scott says yes. Then stop.
+- If nothing is left, the milestone is ready to release: follow "Release the milestone" below instead of steps 4 to 10.
 
 Say which issue you picked and why, in one line.
+
+### Release the milestone
+
+Check steps 1 and 2 first, which only read. Then offer the whole list in one question, and change nothing until Scott says yes.
+
+1. Read `readme.md` on `origin/main` for text the release makes wrong, such as "Version 0.2 (in progress)". Fix it in a small PR and wait for Scott to merge it, so the tag doesn't ship with it.
+2. Sync `main` and check that CI is green on the exact commit you'll tag.
+3. Tag it with an annotated tag and push only that tag: `git tag -a v0.2.0 -m "<what changed>" <sha>`, then `git push origin v0.2.0`. Packagist lists a new tag within minutes, so pushing it publishes the release.
+4. Close the milestone: `gh api -X PATCH repos/{owner}/{repo}/milestones/<number> -f state=closed`.
+
+### Set up the next milestone
+
+1. Collect candidates: open issues with no milestone, and Roadmap items in `readme.md` with no issue. Check that each Roadmap item is still undone before offering it. After v0.2 the Roadmap said "publish to Packagist", but the package was already there.
+2. Offer the list and the order, and create only what Scott confirms. Put undecided choices in a "To decide" section of the issue.
+3. Write the `Order:` line in the milestone description.
+4. Check the result with `gh api 'repos/{owner}/{repo}/issues?milestone=<number>&state=open'`. `gh issue list --milestone` uses GitHub's search index, which can miss an issue created seconds ago.
+
+Then do step 11 and stop.
 
 ## 4. Branch
 
@@ -37,7 +54,7 @@ git switch main
 git pull --ff-only
 ```
 
-Then delete local `issue-*` and `lessons-issue-*` branches whose PR is merged (`git branch --list "issue-*" "lessons-issue-*"`). PRs may be rebase-merged, which gives the commits new IDs, so `git branch -d` refuses or warns even when the work landed. Check each one instead: `gh pr view <branch> --json state,headRefOid`. If `state` is `MERGED` and `headRefOid` equals `git rev-parse <branch>`, delete it with `git branch -D <branch>`. Otherwise leave it and mention it.
+Then delete local `issue-*` and `lessons-*` branches whose PR is merged (`git branch --list "issue-*" "lessons-*"`). PRs may be rebase-merged, which gives the commits new IDs, so `git branch -d` refuses or warns even when the work landed. Check each one instead: `gh pr view <branch> --json state,headRefOid`. If `state` is `MERGED` and `headRefOid` equals `git rev-parse <branch>`, delete it with `git branch -D <branch>`. Otherwise leave it and mention it.
 
 ```bash
 git switch -c issue-<n>-<short-kebab-slug> origin/main
@@ -54,7 +71,7 @@ If the fix needs a decision the issue doesn't settle (a new flag, a default, a c
 1. Write failing Pest tests that reproduce the issue's examples (unit tests, plus a `tests/Golden` fixture or argument case for the end-to-end behavior). Run them and see them fail for the right reason.
 2. Make them pass with the smallest sound change.
 3. If output was meant to change, run `composer test:update-golden`, then read `git diff tests/Golden/expected`. Every changed line must be one the issue asks for. An unrelated change is a bug to fix, not a golden to accept.
-4. Update or drop any "(parity)" test this issue deliberately changes, and update README.md if user-facing behavior or the Known issues list changed. Update the Architecture section of CLAUDE.md if you added, renamed or moved a class or rule.
+4. Update or drop any "(parity)" test this issue deliberately changes, and update `readme.md` if user-facing behavior or the Known issues list changed. Update the Architecture section of CLAUDE.md if you added, renamed or moved a class or rule.
 5. `composer test` must pass. Run `composer test:coverage` if pcov or Xdebug is installed. Otherwise CI checks coverage.
 
 ## 7. Review before pushing
@@ -128,6 +145,8 @@ git stash push -m lessons -- <changed files>
 git switch -c lessons-issue-<n> origin/main
 git stash pop
 ```
+
+After a release there's no issue number: name the branch `lessons-release-<version>` and the PR `Lessons from releasing <version>: <summary>`, and use the next milestone if it exists.
 
 If the issue's PR touched the same lines, base the branch on the issue branch instead and say so in the PR. Commit with a message that names the issue the lessons came from (no `Closes` line), push, and open the PR with `gh pr create --base main --milestone <milestone title> --title "Lessons from issue #<n>: <summary>"`. Body: one line per change with its file and why (the evidence from the session), then the suggestions that were skipped or under 50%. Wait for CI as in step 9, then open it in Safari next to the issue's PR.
 
