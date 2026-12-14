@@ -8,7 +8,7 @@ Leash scans markdown files and turns the first mention of each keyword into a li
 
 Early extraction. Leash started as `scripts/create-links.php` in [scott.keck-warren.com](https://scott.keck-warren.com/), a Jigsaw blog. Scott is pulling it into its own project so he can share it across his sites.
 
-The script has been rebuilt as namespaced classes under `src/` with a `bin/leash` entry point. Version 0.1 matches the original script exactly, quirks and blog-specific defaults included. Version 0.2 (in progress) drops that requirement and fixes the bugs tracked in the [v0.2 milestone](https://github.com/ScottKeckWarren/leash/milestone/1).
+The script has been rebuilt as namespaced classes under `src/` with a `bin/leash` entry point. Version 0.1 matches the original script exactly, quirks and blog-specific defaults included. Version 0.2 drops that requirement and fixes the bugs tracked in the [v0.2 milestone](https://github.com/ScottKeckWarren/leash/milestone/1).
 
 ## What It Does
 
