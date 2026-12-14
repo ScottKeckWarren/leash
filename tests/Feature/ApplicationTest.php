@@ -65,13 +65,59 @@ it('accepts the dry run flag after paths', function () {
     expect(file_get_contents('post.md'))->toBe("Use phpunit\n");
 });
 
-it('ignores unknown flags', function () {
+it('prints usage and changes nothing when asked for help', function (array $args) {
     file_put_contents('keywords.txt', "phpunit: u\n");
     file_put_contents('post.md', "Use phpunit\n");
 
-    expect(runApp($this, ['--verbose', 'post.md']))->toBe(0)
-        ->and(file_get_contents('post.md'))->toBe("Use [phpunit](u)\n")
-        ->and($this->output->fetch())->not->toContain('--verbose');
+    expect(runApp($this, $args))->toBe(0)
+        ->and(file_get_contents('post.md'))->toBe("Use phpunit\n")
+        ->and($this->output->fetch())->toStartWith("Usage:\n  leash [--dry-run] [--] [<path>...]\n");
+})->with([
+    'long' => [['--help']],
+    'short' => [['-h']],
+    'after a path' => [['post.md', '--help']],
+    'with an unknown option' => [['--verbose', '--help', 'post.md']],
+]);
+
+it('prints help without a keywords file', function () {
+    expect(runApp($this, ['--help']))->toBe(0)
+        ->and($this->output->fetch())->not->toContain('Error');
+});
+
+it('rejects an unknown option and changes nothing', function (array $args, string $option) {
+    file_put_contents('keywords.txt', "phpunit: u\n");
+    file_put_contents('post.md', "Use phpunit\n");
+
+    expect(runApp($this, $args))->toBe(2)
+        ->and(file_get_contents('post.md'))->toBe("Use phpunit\n")
+        ->and($this->output->fetch())->toStartWith("Error: Unknown option: {$option}\n\nUsage:\n");
+})->with([
+    'unknown flag' => [['--verbose', 'post.md'], '--verbose'],
+    'typo of --dry-run' => [['--dryrun', 'post.md'], '--dryrun'],
+    'after a path' => [['post.md', '--dryrun'], '--dryrun'],
+    'next to --dry-run' => [['--dry-run', '--verbose', 'post.md'], '--verbose'],
+    'value on --dry-run' => [['--dry-run=1', 'post.md'], '--dry-run=1'],
+    'wrong case' => [['--DRY-RUN', 'post.md'], '--DRY-RUN'],
+    'single dash' => [['-dry-run', 'post.md'], '-dry-run'],
+    'short flag' => [['-n', 'post.md'], '-n'],
+    'lone dash' => [['-', 'post.md'], '-'],
+]);
+
+it('treats everything after -- as a path', function () {
+    file_put_contents('keywords.txt', "phpunit: u\n");
+    file_put_contents('-post.md', "Use phpunit\n");
+
+    expect(runApp($this, ['--', '-post.md', '--dry-run']))->toBe(0)
+        ->and(file_get_contents('-post.md'))->toBe("Use [phpunit](u)\n")
+        ->and($this->output->fetch())->toContain("Warning: Path not found: --dry-run\n");
+});
+
+it('still reads options before --', function () {
+    file_put_contents('keywords.txt', "phpunit: u\n");
+    file_put_contents('post.md', "Use phpunit\n");
+
+    expect(runApp($this, ['--dry-run', '--', 'post.md']))->toBe(0)
+        ->and(file_get_contents('post.md'))->toBe("Use phpunit\n");
 });
 
 it('falls back to the blog directories when no paths are given', function () {

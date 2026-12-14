@@ -1,1 +1,0 @@
-No trailing newline mentioning [Pest](https://example.com/pest/)
