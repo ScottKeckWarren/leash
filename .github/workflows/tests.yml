@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php }}
+    name: PHP ${{ matrix.php }}${{ matrix.label }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -20,6 +20,12 @@ jobs:
           # versions resolve their own dependencies instead of using the lock.
           - php: '8.2'
             install: composer update --no-interaction --no-progress
+            test: composer test
+          # The oldest league/commonmark composer.json allows: older releases
+          # have reported wrong line numbers for headings.
+          - php: '8.2'
+            label: ', lowest league/commonmark'
+            install: composer update --no-interaction --no-progress && composer update --no-interaction --no-progress --prefer-lowest --with-dependencies league/commonmark
             test: composer test
           - php: '8.3'
             install: composer update --no-interaction --no-progress

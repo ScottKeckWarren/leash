@@ -77,9 +77,17 @@ Body sections: **Problem** (one or two sentences, link the issue), **Fix**, **Be
 ## 9. Wait for CI
 
 ```bash
-gh run list --branch <branch> --limit 1
-gh run watch <id> --exit-status
+g() { perl -e 'alarm 20; exec @ARGV' gh "$@"; }   # macOS has no `timeout`
+for i in $(seq 60); do
+  s=$(g run list --branch <branch> --commit $(git rev-parse HEAD) --limit 1 \
+    --json databaseId,status,conclusion --jq '.[0] | "\(.databaseId) \(.status) \(.conclusion)"')
+  case "$s" in *completed*) break ;; esac
+  sleep 5
+done
+echo "$s"
 ```
+
+It must end in `completed success`. Don't use `gh run watch`: in issue #5 it hung for over 15 minutes after a 25-second run had finished. Give the Bash call a 600000 ms timeout.
 
 If CI fails, fix it, run the code review on the fix, and push again.
 

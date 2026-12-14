@@ -25,7 +25,7 @@ composer test:update-golden                     # rewrite tests/Golden/expected 
 
 Work test-first (red, then green) with Pest. Line coverage is currently 100%.
 
-CI (`.github/workflows/tests.yml`) runs on PHP 8.2 to 8.5 and enforces coverage on 8.4. `composer.lock` pins packages that need PHP 8.4.1+, so the 8.2 and 8.3 jobs run `composer update` instead of installing from the lock.
+CI (`.github/workflows/tests.yml`) runs on PHP 8.2 to 8.5 and enforces coverage on 8.4. `composer.lock` pins packages that need PHP 8.4.1+, so the 8.2 and 8.3 jobs run `composer update` instead of installing from the lock. The "lowest league/commonmark" job runs the tests on the oldest version `composer.json` allows. If it fails, raise the constraint. Extend it when you add a runtime dependency.
 
 ## Architecture
 
@@ -38,7 +38,7 @@ The flow is `bin/leash` → `Console\Application` → `LinkCreator`, which pulls
 - `KeywordLinker::linkFirst` runs a `\b...\b` case-insensitive match, keeps the original casing, and links the first occurrence that no `Rules\SkipRule` rejects. It also builds the ±20-byte preview context (`Replacement`).
 - `Rules\*` are six heuristics computed over the whole body: inline code, fenced code, markdown links, `<code>` tags, HTML tags (name and attributes) and URLs (autolinks and bare `http(s)` URLs). A seventh, `HeadingRule`, gets heading lines from `league/commonmark` (the only runtime dependency). It runs last because it parses the body, once per content string. To add a rule, implement `SkipRule` and register it in `KeywordLinker::withDefaultRules()`.
 - Markdown scanning checklist, for skip rules and anything else that reads markdown structure, such as `LinkedUrls` (each item cost a review round on `HtmlTagRule` or `LinkedUrls`):
-  - `skips()` runs once per candidate match, so a whole-body scan per call is quadratic. Work out the spans once per content string, cache them, and add a timing test (see `MarkdownLinkRuleTest` and `HtmlTagRuleTest`).
+  - `skips()` runs once per candidate match, so a whole-body scan per call is quadratic. Work out the spans once per content string, cache them, and add a timing test (see `MarkdownLinkRuleTest` and `HtmlTagRuleTest`). That cache is lost after every inserted link, because `DocumentLinker` changes the body, so also time many keywords through `DocumentLinker` (see `HeadingRuleTest`). Keep each timing test under 0.3s locally with `composer test:coverage`: the PHP 8.4 job runs about 3 times slower, and 0.37s locally broke a 1.0s limit there.
   - Accept CRLF (`\r?\n`), don't let a span cross a blank line, and allow blockquote markers (`> `) at the start of a continuation line.
   - Ignore a span that starts inside a code span. Find code spans the CommonMark way (a backtick run closed by a run of the same length in the same paragraph), not by backtick parity.
   - Fences: up to 3 spaces of indent (after any `>` markers), closed only by a run of the same character at least as long as the opener, and a backtick fence's info string can't hold a backtick. Blank out fenced blocks before pairing code spans, so a backtick inside a block can't pair with one outside it.
