@@ -45,6 +45,7 @@ it('skips text inside a comment', function (string $content) {
     'after a table with a stray backtick in the text above it' => ["Intro\n\nA ` b\n| A |\n| --- |\n| b |\n\nText <!-- Docker --> ` text\n"],
     'in a table cell with an escaped pipe' => ["| A |\n| --- |\n| <!-- a \\| Docker --> |\n"],
     'after a tag' => ['Text <img alt="a -- b"> <!-- Docker -->'],
+    'after a tag with a doubled quote' => ["<div>\n<img src=\"a\"\">\n<!-- Docker -->\n<img src=\"b\"\">\n</div>\n"],
     'longer than the backtrack limit' => ['Text <!-- ' . str_repeat('x', 1100000) . ' Docker -->'],
     'after a code span longer than the backtrack limit' => ['Text `' . str_repeat('x', 1100000) . '` <!-- Docker -->'],
     'after an attribute longer than the backtrack limit' => ['Text <img src="' . str_repeat('x', 1100000) . '"> <!-- Docker -->'],

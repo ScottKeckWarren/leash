@@ -20,6 +20,16 @@ final class HtmlTag
         . '|<\/' . self::NAME . self::OPTIONAL_SPACE . '>)';
 
     /**
+     * The same, for an HTML block, which reaches the browser as it is: also
+     * takes tags that browsers read but CommonMark rejects, such as
+     * <h2 @click="open">, <h2 id="a"class="b"> and </h2 id="a">.
+     * A quote opens a value only right after a "=", so a stray one
+     * (<img src="a"">) doesn't run on to the next quote in the block.
+     */
+    public const BLOCK_PATTERN = '(?:' . self::PATTERN
+        . '|<\/?' . self::NAME . '(?=[\s\/])(?:[^<>=]++|=\s*+(?:"[^"]*+"|\'[^\']*+\')?+)*+>)';
+
+    /**
      * A line ending (LF or CRLF) plus the next line's indent and blockquote
      * markers. Not possessive, so a ">" alone on the next line can still
      * close the tag.
