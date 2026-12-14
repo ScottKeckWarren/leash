@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Leash\Rules;
 
 use Leash\Markdown\CodeSpans;
+use Leash\Markdown\HtmlTag;
 
 /**
  * Skips matches inside an HTML tag, from "<tagname" (or "</tagname") to its
@@ -12,48 +13,16 @@ use Leash\Markdown\CodeSpans;
  * <iframe> title. Markdown isn't rendered there, so a link would show up as
  * raw "[text](url)". Text between tags is still linked.
  *
- * A tag must have the shape CommonMark gives raw HTML: a name, then
- * attributes (name, optionally "=" and a value), then an optional "/" and ">".
- * A quoted value may hold ">" and span lines, and a line break may carry
- * blockquote markers ("> "). Unlike CommonMark, an unquoted value may hold an
- * apostrophe (alt=Docker's), as browsers allow. Nothing in a tag may cross a
- * blank line, and a tag can't start inside a code span, so a "<" in prose or
- * in a code sample isn't taken for a tag that runs on to some later ">". HTML
- * comments aren't tags.
+ * See HtmlTag for what counts as a tag. It can't start inside a code span, so a
+ * "<" in prose or in a code sample isn't taken for a tag that runs on to some
+ * later ">". HTML comments aren't tags: HtmlCommentRule skips those.
  */
 final class HtmlTagRule implements SkipRule
 {
-    /**
-     * A line ending (LF or CRLF) plus the next line's indent and blockquote
-     * markers. Not possessive, so a ">" alone on the next line can still
-     * close the tag.
-     */
-    private const LINE = '\r?\n[ \t]*(?:>[ \t]*)*';
-
-    /** A quoted value's characters: anything but the quote or a blank line. */
-    private const IN_QUOTES = '(?:[^%1$s\n]|\n(?![ \t]*+\r?\n))*+';
-
-    private readonly string $pattern;
-
     private ?string $cachedContent = null;
 
     /** @var list<array{int, int}> */
     private array $cachedTags = [];
-
-    public function __construct()
-    {
-        // Whitespace with at most one line ending; $ws needs at least one character.
-        $ows = '[ \t]*(?:' . self::LINE . ')?';
-        $ws = '(?:[ \t]+(?:' . self::LINE . ')?|' . self::LINE . ')';
-        $name = '[A-Za-z][A-Za-z0-9-]*+';
-        $value = '(?:[^\s"\'=<>`][^\s<>`]*+'
-            . '|"' . sprintf(self::IN_QUOTES, '"') . '"'
-            . "|'" . sprintf(self::IN_QUOTES, "'") . "')";
-        $attribute = $ws . '[A-Za-z_:][A-Za-z0-9_.:-]*+(?:' . $ows . '=' . $ows . $value . ')?+';
-
-        $this->pattern = '/<' . $name . '(?:' . $attribute . ')*+' . $ows . '\/?>'
-            . '|<\/' . $name . $ows . '>/';
-    }
 
     public function skips(string $content, int $position, int $length): bool
     {
@@ -97,7 +66,7 @@ final class HtmlTagRule implements SkipRule
         $tags = [];
         $offset = 0;
 
-        while (preg_match($this->pattern, $content, $match, PREG_OFFSET_CAPTURE, $offset) === 1) {
+        while (preg_match('/' . HtmlTag::PATTERN . '/', $content, $match, PREG_OFFSET_CAPTURE, $offset) === 1) {
             [$tag, $start] = $match[0];
 
             while (isset($codeSpans[$code]) && $codeSpans[$code][1] <= $start) {
