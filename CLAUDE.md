@@ -6,11 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Leash is a PHP 8.2+ CLI (`bin/leash`) that turns the first mention of each keyword in markdown files into a link, using a `keywords.txt` list of `keyword: url` pairs. It was extracted from `scripts/create-links.php` in the scott.keck-warren.com Jigsaw blog.
 
-**Parity with the original script ended at v0.1.0.** From v0.2 on, behavior changes on purpose, issue by issue (GitHub milestone `v0.2`). PRs go into `main`, so `Closes #<n>` closes the issue on merge, and a release is a tag on `main`. The original script is still at the `v0.1.0` tag (`tests/Parity/create-links.php`) if you need to check what it did.
+**Parity with the original script ended at v0.1.0.** From v0.2 on, behavior changes on purpose, issue by issue (the open GitHub milestone lists the current work). PRs go into `main`, so `Closes #<n>` closes the issue on merge, and a release is a tag on `main`. Packagist (`scottkeckwarren/leash`) publishes each pushed version tag on its own. The original script is still at the `v0.1.0` tag (`tests/Parity/create-links.php`) if you need to check what it did.
 
 Tests and comments marked "(parity)" pin quirks that v0.1 kept from the original script, for example: warning line numbers ignore blank lines, a keyword or URL of `0` counts as empty, `C++` can never match, double-backtick spans aren't treated as code, and relative-path stripping doesn't check for a separator. They're no longer sacred, but don't change one as a side effect: change it only when an issue asks for it, and update or drop its test on purpose.
 
-The README Roadmap lists what's next (`--keywords` option, `leash.json` config, Packagist).
+The Roadmap in `readme.md` lists longer-term ideas. The file name is lowercase: `README.md` opens on macOS but fails in git commands (`git show origin/main:README.md`) and on Linux.
 
 ## Commands
 
