@@ -54,12 +54,24 @@ If the fix needs a decision the issue doesn't settle (a new flag, a default, a c
 1. Write failing Pest tests that reproduce the issue's examples (unit tests, plus a `tests/Golden` fixture or argument case for the end-to-end behavior). Run them and see them fail for the right reason.
 2. Make them pass with the smallest sound change.
 3. If output was meant to change, run `composer test:update-golden`, then read `git diff tests/Golden/expected`. Every changed line must be one the issue asks for. An unrelated change is a bug to fix, not a golden to accept.
-4. Update or drop any "(parity)" test this issue deliberately changes, and update README.md if user-facing behavior or the Known issues list changed.
+4. Update or drop any "(parity)" test this issue deliberately changes, and update README.md if user-facing behavior or the Known issues list changed. Update the Architecture section of CLAUDE.md if you added, renamed or moved a class or rule.
 5. `composer test` must pass. Run `composer test:coverage` if pcov or Xdebug is installed. Otherwise CI checks coverage.
 
 ## 7. Review before pushing
 
 If the change adds or alters a skip rule, go through the Markdown scanning checklist in CLAUDE.md first, including the fuzz check. Issue #13's first round found seven bugs, most of which that would have caught.
+
+Then compare a dry run over the real blog with `main`'s code and with yours. It writes nothing. Explain every difference, or fix it. Skip this if `~/Projects/Scott.KeckWarren.com` isn't there.
+
+```bash
+leash=$PWD; base=<scratchpad>/base
+mkdir -p $base && git archive origin/main | tar -x -C $base && cp -R vendor $base/vendor
+cd ~/Projects/Scott.KeckWarren.com
+php $base/bin/leash --dry-run source > $base/before.txt
+php $leash/bin/leash --dry-run source > $base/after.txt
+diff $base/before.txt $base/after.txt && echo same
+cd $leash
+```
 
 Run the `code-review` skill (Skill tool) on the uncommitted change before committing. Fix every finding that holds up, rerun the tests, and review again until it comes back clean. If you decide a finding isn't worth fixing, say why in the PR's **Review notes** section.
 
