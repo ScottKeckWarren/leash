@@ -22,10 +22,12 @@ jobs:
             install: composer update --no-interaction --no-progress
             test: composer test
           # The oldest league/commonmark composer.json allows: older releases
-          # have reported wrong line numbers for headings.
+          # have reported wrong line numbers for headings. Composer skips
+          # versions with security advisories unless told not to, which would
+          # leave the real lowest version untested.
           - php: '8.2'
             label: ', lowest league/commonmark'
-            install: composer update --no-interaction --no-progress && composer update --no-interaction --no-progress --prefer-lowest --with-dependencies league/commonmark
+            install: composer update --no-interaction --no-progress && COMPOSER_NO_SECURITY_BLOCKING=1 composer update --no-interaction --no-progress --prefer-lowest --with-dependencies league/commonmark
             test: composer test
           - php: '8.3'
             install: composer update --no-interaction --no-progress
