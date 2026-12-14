@@ -23,6 +23,8 @@ composer test:update-golden                     # rewrite tests/Golden/expected 
 ./vendor/bin/pest --filter="splits on the first colon"
 ```
 
+When you filter test output, run `./vendor/bin/pest --coverage --min=90` instead of the composer script: an older global Composer on PHP 8.4 prints dozens of deprecation notices that bury the result.
+
 Work test-first (red, then green) with Pest. Line coverage is currently 100%.
 
 CI (`.github/workflows/tests.yml`) runs on PHP 8.2 to 8.5 and enforces coverage on 8.4. `composer.lock` pins packages that need PHP 8.4.1+, so the 8.2 and 8.3 jobs run `composer update` instead of installing from the lock. The "lowest league/commonmark" job runs the tests on the oldest version `composer.json` allows. If it fails, raise the constraint. Extend it when you add a runtime dependency.
@@ -43,9 +45,13 @@ The flow is `bin/leash` → `Console\Application` → `LinkCreator`, which pulls
   - Ignore a span that starts inside a code span. Find code spans the CommonMark way (a backtick run closed by a run of the same length in the same paragraph), not by backtick parity.
   - Fences: up to 3 spaces of indent (after any `>` markers), closed only by a run of the same character at least as long as the opener, and a backtick fence's info string can't hold a backtick. Blank out fenced blocks before pairing code spans, so a backtick inside a block can't pair with one outside it.
   - Escapes: a `[`, `]` or `!` after an odd number of backslashes is literal. Match tag names with a boundary (`<code(?=[\s/>])`, not `<code\b`, which also matches `<code-block>`).
-  - An unclosed construct (`<code>`, an inline `<!--`) ends at the end of its paragraph or doesn't count, never at `\z`, or it hides the rest of the file. Only a comment that starts a line (an HTML block) runs across blank lines.
+  - An unclosed construct (`<code>`, an inline `<!--`) ends at the end of its paragraph or doesn't count, never at `\z`, or it hides the rest of the file. Only a comment that starts a line or sits in an HTML block (such as a `<div>`) runs across blank lines, and it can run past the end of that block.
   - Pair brackets in one forward pass (a stack per paragraph), not a backward walk from each match, which is quadratic on a long paragraph.
   - Check edge cases against the CommonMark spec before writing the test. For example, `<limit and x >` is a valid raw HTML tag, and a line starting with `<p>` opens an HTML block where markdown isn't rendered, so don't use one in a fixture meant to show a link.
+  - Step over whatever CommonMark reads first, left to right, before looking for a construct: backslash escapes, code spans, whole tags with their attributes (`Markdown\HtmlTag`), `<?...?>`, and in HTML blocks the contents of `<script>`, `<style>` and `<textarea>`. Table cells are separate: nothing pairs across an unescaped `|`.
+  - Take block positions from `Markdown\BlockSpans`, not from `league/commonmark` nodes. For text right above a table, the parser starts the table at the text's first line and ends the text one line before it starts. `BlockSpans` corrects both.
+  - A lazy `.*?` over more than about a million characters (an inline base64 image, say) hits `pcre.backtrack_limit`, and `preg_match()` returns false without a warning. Find the closer with `strpos()`, or use possessive chunks such as `(?:[^<]++|<(?!\/x))*+`, and test with a 1.1 MB input.
+  - Fuzz a new rule against the real parser before the code review: join random markdown tokens and marker words, render with `GithubFlavoredMarkdownConverter`, and compare which markers the page shows with what `skips()` says. Explain or fix every difference. A throwaway script in the scratchpad is enough.
 - `MarkdownFinder` is a generator, so path warnings appear in the output at the point each path is reached. Changing this changes output ordering (and the golden files).
 - All output goes through `Output\Output`. Tests use `BufferedOutput`; the binary uses `StreamOutput(STDOUT)`. Output changes show up in the golden files (see Tests).
 

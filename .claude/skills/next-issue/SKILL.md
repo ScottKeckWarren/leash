@@ -59,7 +59,11 @@ If the fix needs a decision the issue doesn't settle (a new flag, a default, a c
 
 ## 7. Review before pushing
 
+If the change adds or alters a skip rule, go through the Markdown scanning checklist in CLAUDE.md first, including the fuzz check. Issue #13's first round found seven bugs, most of which that would have caught.
+
 Run the `code-review` skill (Skill tool) on the uncommitted change before committing. Fix every finding that holds up, rerun the tests, and review again until it comes back clean. If you decide a finding isn't worth fixing, say why in the PR's **Review notes** section.
+
+A finding is worth fixing when a real post could hit it, or when it causes a warning, a crash or a broken file. One that needs contrived input (`<!--` inside a link title) and only costs a missing link can go in **Review notes**. List the limits you've accepted in the next round's arguments so it doesn't report them again, and stop once a round finds only contrived ones.
 
 ## 8. Commit, push, open the PR
 
