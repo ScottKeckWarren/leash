@@ -113,7 +113,6 @@ dataset('blog arguments', [
     'one-file-dry-run' => ['one-file-dry-run', ['--dry-run', 'source/_postsbyyear/2024/heuristics.md']],
     'flag-after-path' => ['flag-after-path', ['source/_postsbyyear', '--dry-run']],
     'mixed-and-invalid-paths' => ['mixed-and-invalid-paths', ['source/_scripts/notes.txt', 'missing', 'source/_scripts/links.md']],
-    'unknown-flag' => ['unknown-flag', ['--verbose']],
     'same-file-twice' => ['same-file-twice', ['source/_scripts/intro.md', 'source/_scripts/intro.md']],
 ]);
 
@@ -131,4 +130,17 @@ it('matches the golden output when keywords.txt is missing', function (string $c
 })->with([
     'default-paths' => ['default-paths', []],
     'dry-run-one-directory' => ['dry-run-one-directory', ['--dry-run', 'source/_scripts']],
+]);
+
+it('matches the golden output and changes no file when it only prints usage', function (string $case, array $args) {
+    $result = runLeash(__DIR__ . '/fixtures/blog', $args);
+
+    expect($result['files'])->toBe([]);
+
+    expectGolden('blog/' . $case, $result);
+})->with([
+    'help' => ['help', ['--help']],
+    'help-short' => ['help-short', ['-h']],
+    'unknown-flag' => ['unknown-flag', ['--verbose']],
+    'dry-run-typo' => ['dry-run-typo', ['--dryrun', 'source/_scripts']],
 ]);

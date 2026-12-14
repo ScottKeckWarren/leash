@@ -27,7 +27,14 @@ final class Application
         'source/_postsbyyear',
     ];
 
+    /** Exit code for a command line leash doesn't understand. */
+    private const EXIT_USAGE = 2;
+
     private const DRY_RUN_FLAG = '--dry-run';
+    private const HELP_FLAGS = ['--help', '-h'];
+
+    /** Every argument after this one is a path, even if it starts with a dash. */
+    private const END_OF_OPTIONS = '--';
 
     public function __construct(private readonly Output $output)
     {
@@ -39,8 +46,24 @@ final class Application
      */
     public function run(array $args): int
     {
-        $dryRun = in_array(self::DRY_RUN_FLAG, $args, true);
-        $paths = array_values(array_filter($args, fn (string $arg) => !str_starts_with($arg, '--')));
+        [$options, $paths] = self::splitArguments($args);
+
+        if (array_intersect(self::HELP_FLAGS, $options) !== []) {
+            $this->output->write(self::usage());
+
+            return 0;
+        }
+
+        // Stop at anything unknown: a mistyped --dry-run must not become a run that writes.
+        foreach ($options as $option) {
+            if ($option !== self::DRY_RUN_FLAG) {
+                $this->output->write("Error: Unknown option: {$option}\n\n" . self::usage());
+
+                return self::EXIT_USAGE;
+            }
+        }
+
+        $dryRun = $options !== [];
 
         $this->output->write("Link Creator Script\n");
         $this->output->write(str_repeat('=', 80) . "\n");
@@ -68,5 +91,53 @@ final class Application
         }
 
         return 0;
+    }
+
+    /**
+     * @param list<string> $args
+     * @return array{list<string>, list<string>} Options (anything starting with a dash) and paths.
+     */
+    private static function splitArguments(array $args): array
+    {
+        $options = [];
+        $paths = [];
+
+        foreach ($args as $i => $arg) {
+            if ($arg === self::END_OF_OPTIONS) {
+                return [$options, [...$paths, ...array_slice($args, $i + 1)]];
+            }
+
+            if (str_starts_with($arg, '-')) {
+                $options[] = $arg;
+            } else {
+                $paths[] = $arg;
+            }
+        }
+
+        return [$options, $paths];
+    }
+
+    private static function usage(): string
+    {
+        $keywordsFile = self::KEYWORDS_FILE;
+        $defaultPaths = implode(' and ', self::DEFAULT_PATHS);
+
+        return <<<USAGE
+            Usage:
+              leash [--dry-run] [--] [<path>...]
+
+            Links the first mention of each keyword in markdown files. Keywords come from
+            {$keywordsFile} in the current directory.
+
+            Arguments:
+              <path>      Markdown file or directory to process. With no paths, leash uses
+                          {$defaultPaths}.
+
+            Options:
+              --dry-run   Preview the changes without writing any file.
+              -h, --help  Show this help.
+              --          Treat everything after this as a path.
+
+            USAGE;
     }
 }

@@ -45,7 +45,12 @@ bin/leash path/to/post.md
 
 # Preview changes for a directory
 bin/leash --dry-run content/posts
+
+# Show the usage
+bin/leash --help
 ```
+
+`--dry-run` and `--help` (`-h`) are the only options. Anything else that starts with a dash, such as a mistyped `--dryrun`, prints an error and the usage, exits with code 2 and changes no files. To process a file whose name starts with a dash, put `--` before it: `bin/leash -- -draft.md`.
 
 The script reads `keywords.txt` from the current working directory. With no paths given, it falls back to `source/_scripts` and `source/_postsbyyear`, the directories the blog uses.
 

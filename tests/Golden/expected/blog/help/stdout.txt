@@ -1,0 +1,14 @@
+Usage:
+  leash [--dry-run] [--] [<path>...]
+
+Links the first mention of each keyword in markdown files. Keywords come from
+keywords.txt in the current directory.
+
+Arguments:
+  <path>      Markdown file or directory to process. With no paths, leash uses
+              source/_scripts and source/_postsbyyear.
+
+Options:
+  --dry-run   Preview the changes without writing any file.
+  -h, --help  Show this help.
+  --          Treat everything after this as a path.
