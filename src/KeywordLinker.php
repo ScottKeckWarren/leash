@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Leash;
 
 use Leash\Markdown\BlockSpans;
+use Leash\Markdown\HtmlTokens;
 use Leash\Rules\FencedCodeBlockRule;
 use Leash\Rules\HeadingRule;
 use Leash\Rules\HtmlCodeTagRule;
 use Leash\Rules\HtmlCommentRule;
+use Leash\Rules\HtmlHeadingRule;
 use Leash\Rules\HtmlTagRule;
 use Leash\Rules\InlineCodeRule;
 use Leash\Rules\MarkdownLinkRule;
@@ -38,8 +40,10 @@ final class KeywordLinker
 
     public static function withDefaultRules(): self
     {
-        // One instance, so the rules that need the parsed blocks share a parse.
+        // One instance of each, so the rules that need the parsed blocks or
+        // the HTML in them share the work.
         $blocks = new BlockSpans();
+        $html = new HtmlTokens($blocks);
 
         return new self([
             new InlineCodeRule(),
@@ -48,7 +52,8 @@ final class KeywordLinker
             new HtmlCodeTagRule(),
             new HtmlTagRule(),
             new UrlRule(),
-            new HtmlCommentRule($blocks),
+            new HtmlCommentRule($html),
+            new HtmlHeadingRule($html),
             new HeadingRule($blocks),
         ]);
     }

@@ -222,6 +222,31 @@ An [episode buffer](https://example.com/blog/the-one-episode-buffer) buys you ti
     After:  uys you time, and a [weekly review](https://example.com/blog/gtd/) keeps it full.
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/html-headings.md
+--------------------------------------------------------------------------------
+  [Docker] -> [https://example.com/docker/]
+    Before: r Matters</h2>
+
+Now Docker gets mentioned in t
+    After:  r Matters</h2>
+
+Now [Docker](https://example.com/docker/) gets mentioned in t
+
+  [podfade] -> [https://example.com/blog/podfade]
+    Before: n the middle of it. Podfade is real.
+
+<div>
+  <
+    After:  n the middle of it. [Podfade](https://example.com/blog/podfade) is real.
+
+<div>
+  <
+
+  [Daisy] -> [https://example.com/meet-daisy]
+    Before: to open a heading. Daisy is linked here.
+    After:  to open a heading. [Daisy](https://example.com/meet-daisy) is linked here.
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/hyphenated.md
 --------------------------------------------------------------------------------
   [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
@@ -302,8 +327,8 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 42
-  Files modified: 15
+  Total replacements: 45
+  Files modified: 16
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.
