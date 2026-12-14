@@ -270,6 +270,35 @@ File: source/_postsbyyear/2026/html-attributes.md
     After:  mple.com/pest/) and [grammarly](https://www.grammarly.com/) get linked here.
 
 --------------------------------------------------------------------------------
+File: source/_postsbyyear/2026/html-comments.md
+--------------------------------------------------------------------------------
+  [Docker] -> [https://example.com/docker/]
+    Before: to open a comment. Docker builds still work a
+    After:  to open a comment. [Docker](https://example.com/docker/) builds still work a
+
+  [episode buffer] -> [https://example.com/blog/the-one-episode-buffer]
+    Before: g here too.
+-->
+
+An episode buffer buys you time, and
+    After:  g here too.
+-->
+
+An [episode buffer](https://example.com/blog/the-one-episode-buffer) buys you time, and
+
+  [grammarly] -> [https://www.grammarly.com/]
+    Before: h Grammarly --> Our Grammarly review comes later.
+    After:  h Grammarly --> Our [Grammarly](https://www.grammarly.com/) review comes later.
+
+  [podfade] -> [https://example.com/blog/podfade]
+    Before: Podfade is easy to miss. <!
+    After:  [Podfade](https://example.com/blog/podfade) is easy to miss. <!
+
+  [weekly review] -> [https://example.com/blog/gtd/]
+    Before: uys you time, and a weekly review keeps it full.
+    After:  uys you time, and a [weekly review](https://example.com/blog/gtd/) keeps it full.
+
+--------------------------------------------------------------------------------
 File: source/_postsbyyear/2026/hyphenated.md
 --------------------------------------------------------------------------------
   [PHPUnit] -> [https://example.com/tdd-with-phpunit/]
@@ -350,8 +379,8 @@ This sentence ends
 
 ================================================================================
 Summary:
-  Total replacements: 49
-  Files modified: 17
+  Total replacements: 54
+  Files modified: 18
 
 ** DRY RUN MODE ** No files were actually modified.
 Run without --dry-run to apply changes.
