@@ -37,7 +37,7 @@ git switch main
 git pull --ff-only
 ```
 
-Then delete local `issue-*` branches whose PR is merged. PRs may be rebase-merged, which gives the commits new IDs, so `git branch -d` refuses or warns even when the work landed. Check each one instead: `gh pr view <branch> --json state,headRefOid`. If `state` is `MERGED` and `headRefOid` equals `git rev-parse <branch>`, delete it with `git branch -D <branch>`. Otherwise leave it and mention it.
+Then delete local `issue-*` and `lessons-issue-*` branches whose PR is merged (`git branch --list "issue-*" "lessons-issue-*"`). PRs may be rebase-merged, which gives the commits new IDs, so `git branch -d` refuses or warns even when the work landed. Check each one instead: `gh pr view <branch> --json state,headRefOid`. If `state` is `MERGED` and `headRefOid` equals `git rev-parse <branch>`, delete it with `git branch -D <branch>`. Otherwise leave it and mention it.
 
 ```bash
 git switch -c issue-<n>-<short-kebab-slug> origin/main
